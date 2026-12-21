@@ -225,7 +225,7 @@ void f_060277d8()
     for (; node != 0x06042820; node = G<uint>(node + 20)) {
       const uint handler = G<uint>(node + 8);
       if (handler == 0x060278ce || handler == 0x0602784a || handler == 0x06036820 || handler == 0x060248c4 ||
-          handler == 0x06030e48 || handler == 0x060310a8) {
+          handler == 0x06032034 || handler == 0x06030e48 || handler == 0x060310a8) {
         CodeRef{handler}(node);
       } else if (handler != 0 && G<uint>(node + 0xc) != 0) {
         CodeRef{G<uint>(node + 0xc)}(node);

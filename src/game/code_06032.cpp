@@ -9,11 +9,16 @@ namespace spe::game {
 // the file service (0x0602fcc0) is done or the flag 0x06006660 is clear, end the state (handler cleared, flags
 // reset, counter 0x06006488 down, the two scale words at +0x30/+0x34 of the table 0x060471e8 set to 1.0, +0x38/
 // +0x3c cleared)
+// (60 Hz, game/rate.h: run on both passes (0x060277D8), the scene in half steps; the car's own path, not shown, and
+// the sound once a tick. The scene starts on an even pass: until then the race is still shown, pit_starting)
 void f_06032034(int param_1)
 {
+  if (!rate::full() && G<int>(0x06046168) == 0) {
+    return;
+  }
   f_06038666(0);
   f_06026760();
-  f_06031dec(param_1);
+  if (rate::full()) f_06031dec(param_1);
   const int busy = f_0602fcc0();
   if (busy == 0 || G<int>(0x06006660) == 0) {
     f_060254ba(0x1e, 0);
@@ -29,7 +34,25 @@ void f_06032034(int param_1)
     G<uint>(t + 0x38) = 0;
     G<uint>(t + 0x3c) = 0;
   }
-  f_060254ba(0x1b, 0);
+  if (rate::full()) f_060254ba(0x1b, 0);
+}
+
+// The 17 model parts each have three signed positions and three 16-bit turn fractions.
+// Sample the original transforms before projection. Angles take the short arc across the wrap.
+static uint actor_pose(SatStack& scratch, uint list, int index, int next)
+{
+  const uint base = G<uint>(list + 8);
+  const uint a = base + (index < 0 ? -index : index) * 0xcc;
+  if (rate::full() || index == next) return a;
+  const uint b = base + (next < 0 ? -next : next) * 0xcc;
+  const uint out = scratch.alloc<short>(17 * 6).addr;
+  for (uint offset = 0; offset < 0xcc; offset += 2) {
+    const int start = G<short>(a + offset);
+    const int delta = G<short>(b + offset) - start;
+    const int change = offset % 12 < 6 ? delta : (short)delta;
+    G<short>(out + offset) = (short)(start + (change >> 1));
+  }
+  return out;
 }
 
 // 0x060320a8: enter a state: set two flags, start the sound/music of the entry's byte, set the handler to
@@ -129,7 +152,10 @@ int f_0603230a(undefined4 param_1, int param_2, int param_3, int param_4)
 {
   const uint list = G<uint>(0x06084000);
   const int count = G<int>(list);
-  const uint e = G<uint>(list + 8) + (param_2 < 0 ? -param_2 : param_2) * 0xcc;
+  int next = param_2 + param_3;
+  if (count <= (next < 0 ? -next : next)) next = count - 1;
+  SatStack scratch;
+  const uint e = actor_pose(scratch, list, param_2, next);
   CodeRef{G<uint>(0x060d00c8)}();
   int a = (int)G<short>(e + 0x24) * 0x100;
   int b = 0x10000 + a;
@@ -153,11 +179,7 @@ int f_0603230a(undefined4 param_1, int param_2, int param_3, int param_4)
   CodeRef{G<uint>(0x060d00cc)}();
   f_06032256(Ptr<short>(e + 0x78), Ptr<short>(e + 0x9c), param_4);
   f_06032174(Ptr<undefined4>(param_1), e, param_4);
-  param_2 = param_2 + param_3;
-  if (count <= (param_2 < 0 ? -param_2 : param_2)) {
-    param_2 = count - 1;
-  }
-  return param_2;
+  return rate::last_field() ? next : param_2;
 }
 
 // 0x060324bc: as 0x0603230a for the list at *0x06084004, with a second flat quad (the shorts at +0x48..+0x4c) and
@@ -170,12 +192,13 @@ int f_060324bc(undefined4 param_1, int param_2, int param_3, int param_4)
   const uint list = G<uint>(0x06084004);
   const int mag = param_2 < 0 ? -param_2 : param_2;
   uint angle = 0x3243f;
+  const int sub = param_3 != 0 ? rate::sub() << 15 : 0;  // (60 Hz: half a step on for the odd pass)
   if (param_4 == 0) {
     if (mag >= 0x80) {
       if (mag >= 0x8f) {
         angle = 0;
       } else {
-        const int r = (int)f_06018b08(0x1ace, (param_2 - 0x80) * 0x10000);
+        const int r = (int)f_06018b08(0x1ace, (param_2 - 0x80) * 0x10000 + sub);
         angle = CodeRef{G<uint>(0x060d00b0)}(0x3243f - r * 2);
       }
     }
@@ -183,12 +206,15 @@ int f_060324bc(undefined4 param_1, int param_2, int param_3, int param_4)
     if (mag < 0x80) {
       angle = 0;
     } else if (mag < 0x8f) {
-      const int r = (int)f_06018b08(0x1ace, (param_2 - 0x80) * 0x20000);
+      const int r = (int)f_06018b08(0x1ace, (param_2 - 0x80) * 0x20000 + sub * 2);
       angle = CodeRef{G<uint>(0x060d00b0)}(-r);
     }
   }
   const int count = G<int>(list);
-  const uint e = G<uint>(list + 8) + mag * 0xcc;
+  int next = param_2 + param_3;
+  if (count <= (next < 0 ? -next : next)) next = count - 1;
+  SatStack scratch;
+  const uint e = actor_pose(scratch, list, param_2, next);
   CodeRef{G<uint>(0x060d00c8)}();
   int a = (int)G<short>(e + 0x24) * 0x100;
   int b = (int)G<short>(e + 0x48) * 0x100 - 0xa3d;
@@ -213,11 +239,7 @@ int f_060324bc(undefined4 param_1, int param_2, int param_3, int param_4)
   CodeRef{G<uint>(0x060d00cc)}();
   f_06032256(Ptr<short>(e + 0x78), Ptr<short>(e + 0x9c), param_4);
   f_06032174(Ptr<undefined4>(param_1), e, param_4);
-  param_2 = param_2 + param_3;
-  if (count <= (param_2 < 0 ? -param_2 : param_2)) {
-    param_2 = count - 1;
-  }
-  return param_2;
+  return rate::last_field() ? next : param_2;
 }
 
 // 0x06032714: draw entry |param_2| (0xcc bytes each) of the list at *0x06084008 (count, array at +8): set the quad
@@ -228,29 +250,33 @@ int f_06032714(undefined4 param_1, int param_2, int param_3, undefined4 param_4)
 {
   int mag = param_2 < 0 ? -param_2 : param_2;
   int angle;
+  const int sub = param_3 != 0 ? rate::sub() << 15 : 0;  // (60 Hz: half a step on for the odd pass)
   if (mag < 0xb4) {
     angle = 0;
   }
   else if (mag < 200) {
-    angle = (int)f_06018b08(0xa0d, (param_2 - 0xb4) * 0x10000);
+    angle = (int)f_06018b08(0xa0d, (param_2 - 0xb4) * 0x10000 + sub);
   }
   else if (mag < 0xed) {
     angle = 0x1921f;
   }
   else if (mag <= 0x100) {
-    angle = 0x1921f - (int)f_06018b08(0xa0d, (param_2 - 0xed) * 0x10000);
+    angle = 0x1921f - (int)f_06018b08(0xa0d, (param_2 - 0xed) * 0x10000 + sub);
   }
   else if (0x10f < mag && mag < 0x124) {
-    angle = (int)f_06018b08(0x506, (param_2 - 0x110) * 0x10000);
+    angle = (int)f_06018b08(0x506, (param_2 - 0x110) * 0x10000 + sub);
   }
   else if (0x124 <= mag && mag <= 0x134) {
-    angle = 0xc90f - (int)f_06018b08(0x617, (param_2 - 0x124) * 0x10000);
+    angle = 0xc90f - (int)f_06018b08(0x617, (param_2 - 0x124) * 0x10000 + sub);
   }
   else {
     angle = 0;
   }
   int count = G<int>(G<uint>(0x06084008));
-  int e = G<int>(G<uint>(0x06084008) + 8) + mag * 0xcc;
+  int next = param_2 + param_3;
+  if (count <= (next < 0 ? -next : next)) next = count - 1;
+  SatStack scratch;
+  const uint e = actor_pose(scratch, G<uint>(0x06084008), param_2, next);
   CodeRef{G<uint>(0x060d00c8)}();
   G<int>(0x060cd83c) = G<short>(e + 0x24) * 0x100;
   G<int>(0x060cd840) = G<short>(e + 0x26) * 0x100;
@@ -290,13 +316,8 @@ int f_06032714(undefined4 param_1, int param_2, int param_3, undefined4 param_4)
   }
   f_06032256(Ptr<short>(e + 0x78), Ptr<short>(e + 0x9c), 0);
   f_060321ea(Ptr<undefined4>(param_1), e, 0x400);
-  param_2 = param_2 + param_3;
-  int next = param_2 < 0 ? -param_2 : param_2;
-  if (count <= next) {
-    param_2 = count - 1;
-  }
   CodeRef{G<uint>(0x060d00cc)}();
-  return param_2;
+  return rate::last_field() ? next : param_2;
 }
 
 // 0x06032a6e: result of 0x06032714 (the caller's arguments pass through), with +-90 mapped to 0x142 and +-0x181
@@ -304,6 +325,7 @@ int f_06032714(undefined4 param_1, int param_2, int param_3, undefined4 param_4)
 int f_06032a6e(undefined4 param_1, int param_2, int param_3, undefined4 param_4)
 {
   int v = f_06032714(param_1, param_2, param_3, param_4);
+  if (!rate::last_field()) return v;
   if ((v < 0 ? -v : v) == 0x5a) {
     v = 0x142;
   } else if ((v < 0 ? -v : v) == 0x181) {
@@ -322,24 +344,6 @@ void f_06032adc(undefined4 param_1, Ptr<undefined4> param_2)
   const uint draw = G<int>(0x06006b80) == 0 ? G<uint>(0x060d0078) : G<uint>(0x060d01f8);
   CodeRef{draw}(G<uint>(G<uint>(param_2.addr)), 0x400);
   CodeRef{G<uint>(0x060d00cc)}();
-}
-
-// The 17 model parts each have three signed positions and three 16-bit turn fractions.
-// Sample the original transforms before projection. Angles take the short arc across the wrap.
-static uint actor_pose(SatStack& scratch, uint list, int index, int next)
-{
-  const uint base = G<uint>(list + 8);
-  const uint a = base + (index < 0 ? -index : index) * 0xcc;
-  if (rate::full() || index == next) return a;
-  const uint b = base + (next < 0 ? -next : next) * 0xcc;
-  const uint out = scratch.alloc<short>(17 * 6).addr;
-  for (uint offset = 0; offset < 0xcc; offset += 2) {
-    const int start = G<short>(a + offset);
-    const int delta = G<short>(b + offset) - start;
-    const int change = offset % 12 < 6 ? delta : (short)delta;
-    G<short>(out + offset) = (short)(start + (change >> 1));
-  }
-  return out;
 }
 
 // 0x06032b26: draw entry |param_2| (0xcc bytes each) of the list at *0x06084008 (count, array at +8): the

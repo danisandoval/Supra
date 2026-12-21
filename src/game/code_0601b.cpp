@@ -139,6 +139,21 @@ static void draw_other_cars_0601b524(uint count)
   }
 }
 
+// (60 Hz: the odd pass between the car's entry into the pit lane (0x060320A8, which ends the race's view) and the pit
+// scene's first tick, the next even pass: the race is drawn once more, as the 30 Hz picture stays on for both fields)
+static bool pit_starting()
+{
+  if (rate::full() || G<int>(0x06006660) != 1 || G<int>(0x06046168) != 0) {
+    return false;
+  }
+  for (uint node = G<uint>(0x060427f4); node != 0x06042820; node = G<uint>(node + 20)) {
+    if (G<uint>(node + 8) == 0x06032034) {
+      return true;
+    }
+  }
+  return false;
+}
+
 // 0x0601b302: draw the one-player view as the first view of 0x0601b524 does (without its view set-up hooks), then run
 // 0x060198c8 and the tail call 0x060277d8; nothing when the byte at 0x06006bfa is set (r0 holds that byte then)
 void f_0601b302()
@@ -147,7 +162,7 @@ void f_0601b302()
     return;
   }
   if (G<int>(0x06006bb8) == 0) {
-    if (G<int>(0x0600678c) != 0 && G<int>(0x0600684c) != 0) {
+    if ((G<int>(0x0600678c) != 0 || pit_starting()) && G<int>(0x0600684c) != 0) {
       f_06023b5e(0);
       f_06036fcc(0);
       f_06027506((int)G<short>(G<int>(0x06046c8c) + 0x58));
@@ -301,7 +316,7 @@ void f_0601b920()
 {
   int i = 0;
 
-  if (G<int>(0x0600678c) != 0) {
+  if (G<int>(0x0600678c) != 0 || pit_starting()) {
     f_06026760();
   }
   CodeRef{G<uint>(0x060d00d0)}();

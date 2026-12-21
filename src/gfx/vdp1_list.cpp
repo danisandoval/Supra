@@ -602,21 +602,27 @@ struct WideWalk {
     }
 
     // A 3D command of the shown list (modern renderer): the polygons anchored at it take its view (the local
-    // coordinates, the clip its mode selects); the first one splits the 2D commands into under and over.
+    // coordinates, its window); the first one splits the 2D commands into under and over. Whether a polygon is cut to
+    // the window is its own mode's choice, not the command's: the game sets the user clip only on a quad that crosses
+    // the window's edge (0x060D5EEC), so a host polygon anchored at a command wholly inside it lost its window, and in
+    // the 2-player split player 1's road was drawn over player 2's view.
     int pending_2d = 0, scene_local_x = 0, scene_local_y = 0;
     bool had_scene = false;
     std::uint32_t scene_order = 0;
-    void scene_at(Vdp1List& out, std::uint32_t addr, std::uint16_t pmod) {
+    void scene_at(Vdp1List& out, std::uint32_t addr) {
         if (out.split_chunk == ~std::size_t(0)) out.split_chunk = out.chunks.size();
         if (had_scene && scene_local_x == local_x && scene_local_y == local_y) wd.inside_2d += pending_2d;
         pending_2d = 0;
         had_scene = true, scene_local_x = local_x, scene_local_y = local_y;
-        std::int32_t c[4] = {std::max(sys_clip[0], 0), std::max(sys_clip[1], 0), sys_clip[2], sys_clip[3]};
-        if ((pmod & 0x400) && !(pmod & 0x200)) {
-            std::int32_t u[4];
-            widen_user(u);
-            c[0] = std::max(c[0], u[0]), c[1] = std::max(c[1], u[1]);
-            c[2] = std::min(c[2], u[2]), c[3] = std::min(c[3], u[3]);
+        const std::int32_t sys[4] = {std::max(sys_clip[0], 0), std::max(sys_clip[1], 0), sys_clip[2], sys_clip[3]};
+        std::int32_t window[4];
+        widen_user(window);
+        // The garage scenes' second view sets an inverted window (176,112 to -176,-176), which would hide its car and
+        // crew whole: no window at all.
+        if (user_clip[0] > user_clip[2] || user_clip[1] > user_clip[3]) std::copy_n(sys, 4, window);
+        for (int i = 0; i < 2; ++i) {
+            window[i] = std::max(window[i], sys[i]);
+            window[i + 2] = std::min(window[i + 2], sys[i + 2]);
         }
         auto it = std::lower_bound(wd.polys.begin(), wd.polys.end(), addr,
                                    [](const Vdp1Poly3D& p, std::uint32_t a) { return p.anchor < a; });
@@ -660,7 +666,7 @@ struct WideWalk {
             it->order = scene_order++;
             it->cx = float(local_x + m);
             it->cy = float(local_y);
-            std::copy_n(c, 4, it->native_clip);
+            std::copy_n((it->pmod & 0x600) == 0x400 ? window : sys, 4, it->native_clip);
             // The view's rows (the game clips its own polygons to them in software; the host's are not).
             if (const int half = int(it->corner[0][3]); half > 0) {
                 it->native_clip[1] = std::max(it->native_clip[1], local_y - half);
@@ -699,7 +705,7 @@ struct WideWalk {
             if (wd.modern && !(ctrl & 0x4000)) {
                 // The modern renderer: 3D commands are drawn from the capture (Vdp1Wide::polys); here only their view.
                 if (std::binary_search(wd.scene.begin(), wd.scene.end(), addr)) {
-                    if (!collect) scene_at(out, addr, w(4));
+                    if (!collect) scene_at(out, addr);
                 } else {
                     draw(out, w, ctrl, Kind::TwoD, addr);
                     const int cmd = ctrl & 0xf;

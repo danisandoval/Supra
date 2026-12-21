@@ -1047,6 +1047,8 @@ void emit_wide_cars() {
     const Ref& ref = g_state.ref;
     if (!ref.ok || G<int>(0x06006948) == 1 || G<int>(0x06006b80) != 0) return;
     if (g_state.margin <= 0 && g_state.reach <= 0) return;
+    // (no race running, the attract: the list still holds the last race's cars, where that race left them)
+    if (G<int>(0x0600684c) == 0) return;
     const int listed_n = std::clamp(int(G<int>(0x06042794)), 0, kBlocks);
     bool listed[kBlocks] = {};
     for (int i = 0; i < listed_n; ++i) {

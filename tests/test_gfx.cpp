@@ -239,6 +239,42 @@ int main() {
               "Thin car panel coverage tapers with projected width");
         for (int i = 2; i < 6; ++i) check(p[i].seen == kPolySeen, "No expansion outside thin car panels");
     }
+    // The 2-player split: a polygon that asks for the user clip keeps its view's window when the command it is
+    // anchored at lies wholly inside it and has no clip bit (player 1's road was drawn over player 2's view).
+    {
+        using namespace spe::gfx;
+        std::vector<std::uint8_t> vram(0x80000);
+        vram[0x01] = 8;                       // user clip: 0,0 - 352,112 (player 1's window)
+        vram[0x14] = 0x01, vram[0x15] = 0x60, vram[0x17] = 112;
+        vram[0x21] = 2;                       // the 3D command, mode 0x0880: no user clip
+        vram[0x24] = 0x08, vram[0x25] = 0x80;
+        vram[0x40] = 0x80;
+        Vdp1Wide wide;
+        wide.width = 352;
+        wide.modern = true;
+        wide.scene = {0x20};
+        for (const std::uint32_t pmod : {0x480u, 0x880u}) {
+            Vdp1Poly3D p{};
+            p.focal = 1;
+            p.near_plane = 0.1f;
+            p.anchor = 0x20;
+            p.pmod = pmod;
+            for (auto& v : p.corner) v[2] = 1;
+            wide.polys.push_back(p);
+        }
+        walk_vdp1_list_wide(vram.data(), {}, wide);
+        check(wide.polys[0].seen && wide.polys[0].native_clip[1] == 0 && wide.polys[0].native_clip[3] == 112,
+              "A polygon keeps its view's window at an unclipped command");
+        check(wide.polys[1].seen && wide.polys[1].native_clip[3] > 112, "No window for a polygon that asks for none");
+        // The garage between the heat and the race: its view's window is inverted (176,112 to -176,-176), so none.
+        vram[0x0d] = 176, vram[0x0f] = 112;
+        vram[0x14] = vram[0x16] = 0xff, vram[0x15] = vram[0x17] = 0x50;
+        for (auto& p : wide.polys) p.seen = 0;
+        walk_vdp1_list_wide(vram.data(), {}, wide);
+        const auto& c = wide.polys[0].native_clip;
+        check(wide.polys[0].seen && c[0] == 0 && c[1] == 0 && c[2] >= 351 && c[3] >= 223,
+              "An inverted window hides nothing");
+    }
     std::string error;
     renderer = spe::gfx::Renderer::create(true, error);
     if (!renderer) {

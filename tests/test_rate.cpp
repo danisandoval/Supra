@@ -109,6 +109,47 @@ void grid_keys() {
     }
 }
 
+int pit_draws;
+std::uint32_t count_draw(std::uint32_t, std::uint32_t, std::uint32_t, std::uint32_t) { return std::uint32_t(++pit_draws); }
+
+// The pit stop: its task runs on both passes of a tick, its tick count goes up once, and the sampled crew poses step
+// once. The scene never begins on an odd pass.
+void pit_stop() {
+    auto& m = sat::machine();
+    CHECK(rate::full() && !rate::last_field());
+    constexpr unsigned node = 0x06047400;
+    m.register_code(0x06007008, &count_draw, "count_draw");
+    G<unsigned>(0x060427f4) = node;
+    G<unsigned>(node + 8) = 0x06032034;
+    G<unsigned>(node + 0xc) = 0;
+    G<unsigned>(node + 20) = 0x06042820;
+    G<unsigned>(0x0603f0b0 + 4) = 0x06007008;
+    G<int>(0x06046168) = 1;
+    G<int>(0x06046184) = 0;
+    G<int>(0x060460e8) = 1;
+    pit_draws = 0;
+    for (int field = 0; field < 6; ++field) {
+        f_0602fcc0();
+        CHECK_EQ(pit_draws, field + 1);
+        CHECK_EQ(int(G<int>(0x06046184)), (field + 1) / 2);
+        rate::end_step();
+    }
+
+    // The task list's odd pass reaches the scene's task, which waits for an even pass to begin.
+    rate::end_step();
+    CHECK(!rate::full());
+    m.register_code(0x06032034, &count_draw, "count_draw");
+    pit_draws = 0;
+    f_060277d8();
+    CHECK_EQ(pit_draws, 1);
+    G<int>(0x06046168) = 0;
+    G<int>(0x06046184) = 7;
+    f_06032034(node);
+    CHECK_EQ(int(G<int>(0x06046184)), 7);
+    CHECK_EQ(int(G<unsigned>(node + 8)), 0x06032034);
+    rate::end_step();
+}
+
 int camera_distance;
 std::uint32_t read_distance(std::uint32_t, std::uint32_t, std::uint32_t distance, std::uint32_t) {
     camera_distance = int(distance);
@@ -174,6 +215,7 @@ int main() {
     grid_keys();
     rolling_camera();
     contacts();
+    pit_stop();
     music_cue();
     round_transition();
     return test::result();

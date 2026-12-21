@@ -72,17 +72,19 @@ cbuffer Frame : register(b0) {
 static const float kShadowBelow = 1.0, kShadowAbove = 0.6;  // (game/wide.h)
 static const uint kCasterRecords = 4u;                      // (gfx/vdp1_list.h)
 static const float kShadowDark = 0.5;  // the share a shadow takes away (Kamata: the game's alpha 0x40 of 0x80)
-// A convex quad's signed distance (inside negative; outside, the farthest edge line's: exact enough for the edge's
-// one-pixel ramp). `a`: A.xz, B.xz; `b`: C.xz, D.xz.
-float quad_distance(float2 p, float4 a, float4 b) {
+// The share of a pixel (`pixel` wide, at p) a convex quad covers: the product of its edges' one-pixel ramps, so that on
+// an edge two quads share their shares add up to the whole pixel, and to the outer edge's where the two meet it.
+// `a`: A.xz, B.xz; `b`: C.xz, D.xz.
+float quad_cover(float2 p, float4 a, float4 b, float pixel) {
     float2 c[4] = {a.xy, a.zw, b.xy, b.zw};
-    float d = -1.0e30;
+    float cover = 1.0;
     [unroll] for (uint k = 0u; k < 4u; ++k) {
         float2 e = c[(k + 1u) & 3u] - c[k];
         float len = length(e);
-        if (len > 1.0e-6) d = max(d, dot(p - c[k], float2(e.y, -e.x)) / len);  // (outward: counter-clockwise)
+        // (outward: counter-clockwise)
+        if (len > 1.0e-6) cover *= saturate(0.5 - dot(p - c[k], float2(e.y, -e.x)) / (len * pixel));
     }
-    return d;
+    return cover;
 }
 uint shadow_level(uint mask, float3 v, float3 vdx, float3 vdy) {
     float keep = 1.0;
@@ -112,14 +114,14 @@ uint shadow_level(uint mask, float3 v, float3 vdx, float3 vdy) {
         }
         float4 fp = c.corner[3];
         if (p.x < fp.x - pixel || p.x > fp.y + pixel || p.y < fp.z - pixel || p.y > fp.w + pixel) continue;
-        float d = 1.0e30;
+        float a = 0.0;
         uint n = min(c.shadow, 2u * (kCasterRecords - 1u));
         [loop] for (uint j = 0u; j < n; ++j) {
             Poly r = polys[at + 1u + j / 2u];
             uint s = (j & 1u) * 2u;
-            d = min(d, quad_distance(p, r.corner[s], r.corner[s + 1u]));
+            a += quad_cover(p, r.corner[s], r.corner[s + 1u], pixel);  // (summed: no light line between two quads)
         }
-        float a = saturate(0.5 - d / pixel);
+        a = saturate(a);
         float dy = l.y - c.focal;
         a *= 1.0 - smoothstep(0.6 * kShadowAbove, kShadowAbove, dy);
         a *= 1.0 - smoothstep(0.6 * kShadowBelow, kShadowBelow, -dy);

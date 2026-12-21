@@ -11,14 +11,17 @@ namespace spe::game {
 // the shifted scene variants place the four slot positions (0x06046128, 0x06046118)
 void f_06030562()
 {
-  const int frame = G<int>(0x06046184);
-  if (G<short>(0x0604616c) == 0x5a) {
+  // (60 Hz, game/rate.h: the flags, the sounds and the spawned objects once a tick; the slot positions on both passes,
+  // the block they are in being loaded again on each)
+  const bool full = rate::full();
+  const int frame = full ? G<int>(0x06046184) : -1;
+  if (full && G<short>(0x0604616c) == 0x5a) {
     G<byte>(0x0604617c) = 0;
   }
-  if (G<short>(0x0604616e) == 0x5f) {
+  if (full && G<short>(0x0604616e) == 0x5f) {
     G<byte>(0x0604617d) = 0;
   }
-  if (frame == 0xd || frame == 0xd1) {
+  if (frame == 0xd ||frame == 0xd1) {
     G<byte>(0x0604617d) = 1;
   } else if (frame == 0x6b) {
     G<byte>(0x0604617e) = 1;
@@ -38,7 +41,7 @@ void f_06030562()
   int local_30[4];
   uint entry = 0x06046170;
   for (uint i = 0; i < 4; i++, entry += 2) {
-    const short code = G<short>(entry);
+    const short code = full ? short(G<short>(entry)) : short(0);
     if (code == 0x3c || code == 0x17c) {
       f_060254fe(0x5a);
     } else if (code == 0x50 || code == 400) {
@@ -129,14 +132,30 @@ void f_060308c0(Ptr<undefined4> param_1, int param_2)
 
 // 0x06030956: load the record 0x06046198 into the block at 0x060460ec, add the offsets of the record at
 // 0x060461c0 to its x and z, move the word at 0x06046100 by 0x1da12, then 0x0602fbb0 on the mode (0x060461b0)
-void f_06030956()
+// (60 Hz: `moving`, the record counts up at the end of this tick: the odd pass takes the car half way to the next one,
+// its position and wheel heights straight, its angles (+0x18..+0x28) by the short arc)
+static void pit_car(bool moving)
 {
   f_060308c0(Ptr<undefined4>(0x060460ec), G<uint>(0x06046198));
+  if (moving && !rate::full()) {
+    const uint next = (G<int>(0x06046198) + 1) * 0x58 + G<int>(0x0604614c);
+    for (uint n = 0; n <= 0x12; n++) {
+      const uint word = 0x060460ec + n * 4;
+      int delta = int(G<uint>(next + n * 4) - G<uint>(word));
+      if (n >= 6 && n <= 10) {
+        delta %= 0x6487e;
+        if (delta > 0x3243f) delta -= 0x6487e;
+        else if (delta < -0x3243f) delta += 0x6487e;
+      }
+      G<int>(word) = G<int>(word) + (delta >> 1);
+    }
+  }
   G<int>(0x060460ec) = G<int>(0x060460ec) + G<int>(G<uint>(0x060461c0));
   G<int>(0x060460f4) = G<int>(0x060460f4) + G<int>(G<uint>(0x060461c0) + 8);
   G<int>(0x06046100) = G<int>(0x06046100) + 0x1da12;
   f_0602fbb0(G<int>(0x060461b0));
 }
+void f_06030956() { pit_car(false); }
 
 // 0x06030988: one step of the intro scene's camera (reached from 0x06030a24 and as a task routine): 0x06030956, the
 // start sound 0x59 at step 0, then the record 0x06046198 counts up until it reaches its limit (0x14c in mode 1, else
@@ -144,12 +163,12 @@ void f_06030956()
 // instead; then 0x06030780, and the fourth animated value 0x0604617d is cleared when 0x0604616e reaches 0x5f
 void f_06030988()
 {
-  f_06030956();
-  if (G<int>(0x06046184) == 0) {
-    f_060254fe(0x59);
-  }
   const int mode = G<int>(0x060461b0);
   const int limit = mode == 1 ? 0x14c : 0x10e;
+  pit_car(G<int>(0x06046198) < limit);
+  if (rate::full() && G<int>(0x06046184) == 0) {
+    f_060254fe(0x59);
+  }
   uint counter = 0x06046198;
   if (G<int>(0x06046198) >= limit) {
     G<int>(0x0604619c) = 0;
@@ -158,9 +177,9 @@ void f_06030988()
     G<int>(0x060460f8) = 0;
     counter = 0x06046168;
   }
-  G<int>(counter) = G<int>(counter) + 1;
+  if (rate::last_field()) G<int>(counter) = G<int>(counter) + 1;
   f_06030780();
-  if (G<short>(0x0604616e) == 0x5f) {
+  if (rate::last_field() && G<short>(0x0604616e) == 0x5f) {
     G<byte>(0x0604617d) = 0;
   }
 }
@@ -225,47 +244,48 @@ void f_06030baa()
 {
   f_06030956();
   const int step = G<int>(0x0604619c);
+  const bool full = rate::full();  // (60 Hz: the lift and the tilt move half a step a pass; sounds and counts per tick)
   if (step < 5) {
-    if (step == 0) {
+    if (full && step == 0) {
       f_060254fe(0x5c);
     }
-    G<int>(0x060461a0) = G<int>(0x060461a0) + 0x28f;
+    G<int>(0x060461a0) = G<int>(0x060461a0) + rate::half(0x28f);
   }
   else if (step < 7 || 0x1a < step) {
     if (step < 0x20) {
-      G<int>(0x060461a4) = G<int>(0x060461a4) + 0x1c9;
-      G<int>(0x060461a0) = G<int>(0x060461a0) + -0x83;
+      G<int>(0x060461a4) = G<int>(0x060461a4) + rate::half(0x1c9);
+      G<int>(0x060461a0) = G<int>(0x060461a0) + rate::half(-0x83);
     }
     else if (step < 0x28 || 0x3b < step) {
       if (step < 0x41) {
-        G<int>(0x060461a4) = G<int>(0x060461a4) + -0x2ae;
-        G<int>(0x060461a0) = G<int>(0x060461a0) + -0x83;
+        G<int>(0x060461a4) = G<int>(0x060461a4) + rate::half(-0x2ae);
+        G<int>(0x060461a0) = G<int>(0x060461a0) + rate::half(-0x83);
       }
       else if (0x42 < step && step < 0x48) {
-        G<int>(0x060461a4) = G<int>(0x060461a4) + 0x1c9;
-        G<int>(0x060461a0) = G<int>(0x060461a0) + 0x106;
+        G<int>(0x060461a4) = G<int>(0x060461a4) + rate::half(0x1c9);
+        G<int>(0x060461a0) = G<int>(0x060461a0) + rate::half(0x106);
       }
     }
     else {
-      if (step == 0x28) {
+      if (full && step == 0x28) {
         f_060254fe(0x5c);
       }
-      G<int>(0x060461a4) = G<int>(0x060461a4) + 400;
-      G<int>(0x060461a0) = G<int>(0x060461a0) + 0x1eb;
+      G<int>(0x060461a4) = G<int>(0x060461a4) + rate::half(400);
+      G<int>(0x060461a0) = G<int>(0x060461a0) + rate::half(0x1eb);
     }
   }
   else {
-    if (step == 7) {
+    if (full && step == 7) {
       f_060254fe(0x5c);
     }
-    G<int>(0x060461a4) = G<int>(0x060461a4) + -0x1c9;
-    G<int>(0x060461a0) = G<int>(0x060461a0) + 0x20c;
+    G<int>(0x060461a4) = G<int>(0x060461a4) + rate::half(-0x1c9);
+    G<int>(0x060461a0) = G<int>(0x060461a0) + rate::half(0x20c);
   }
   G<int>(0x060460f0) = G<int>(0x060460f0) + G<int>(0x060461a0);
   G<int>(0x0604610c) = G<int>(0x0604610c) + G<int>(0x060461a4);
-  G<int>(0x0604619c) = G<int>(0x0604619c) + 1;
+  if (rate::last_field()) G<int>(0x0604619c) = G<int>(0x0604619c) + 1;
   f_06030780();
-  if (G<short>(0x0604616e) == 0xb9) {
+  if (rate::last_field() && G<short>(0x0604616e) == 0xb9) {
     G<int>(0x0604619c) = 0;
     G<int>(0x06046168) = G<int>(0x06046168) + 1;
   }
@@ -278,38 +298,41 @@ void f_06030baa()
 void f_06030cec()
 {
   const int step = G<int>(0x0604619c);
+  const bool full = rate::full();  // (60 Hz: as 0x06030baa)
   if (step < 5) {
-    if (step == 0) {
+    if (full && step == 0) {
       f_060254fe(0x5d);
     }
-    G<int>(0x060461a4) = G<int>(0x060461a4) - 0x477;
-    G<int>(0x060461a0) = G<int>(0x060461a0) - 0x7ae;
+    G<int>(0x060461a4) = G<int>(0x060461a4) - rate::half(0x477);
+    G<int>(0x060461a0) = G<int>(0x060461a0) - rate::half(0x7ae);
     if (G<int>(0x060461b0) != 1) {
       G<uint>(0x06046198) = 300;
     }
   } else if (step < 10) {
-    if (step == 5) {
+    if (full && step == 5) {
       f_060254fe(0x5d);
     }
-    G<int>(0x060461a4) = G<int>(0x060461a4) + 0x477;
-    G<int>(0x060461a0) = G<int>(0x060461a0) - 0x7ae;
+    G<int>(0x060461a4) = G<int>(0x060461a4) + rate::half(0x477);
+    G<int>(0x060461a0) = G<int>(0x060461a0) - rate::half(0x7ae);
     if (G<int>(0x060461b0) != 1) {
       G<uint>(0x06046198) = 0x133;
     }
   } else if (step < 0xc) {
     G<int>(0x060461a4) = 0;
-    G<int>(0x060461a0) = G<int>(0x060461a0) - 0x51e;
+    G<int>(0x060461a0) = G<int>(0x060461a0) - rate::half(0x51e);
     if (G<int>(0x060461b0) != 1) {
       G<uint>(0x06046198) = 0x13b;
     }
   } else {
-    while (f_06025418() != 1) {
+    if (full) {
+      while (f_06025418() != 1) {
+      }
+      f_060254fe(0x5f);
+      f_060254fe(0x51);
     }
-    f_060254fe(0x5f);
-    f_060254fe(0x51);
-    G<int>(0x06046168) = G<int>(0x06046168) + 1;
+    if (rate::last_field()) G<int>(0x06046168) = G<int>(0x06046168) + 1;
   }
-  G<int>(0x0604619c) = G<int>(0x0604619c) + 1;
+  if (rate::last_field()) G<int>(0x0604619c) = G<int>(0x0604619c) + 1;
   f_06030956();
   G<int>(0x060460f0) = G<int>(0x060460f0) + G<int>(0x060461a0);
   G<int>(0x0604610c) = G<int>(0x0604610c) + G<int>(0x060461a4);
@@ -320,8 +343,9 @@ void f_06030cec()
 // and end the scene (0x06046168 = 0, 0x060460e8 = 0); then 0x06030780
 void f_06030df6()
 {
-  f_06030956();
-  if (G<int>(0x06046198) < 400) {
+  pit_car(G<int>(0x06046198) < 400);
+  if (!rate::last_field()) {
+  } else if (G<int>(0x06046198) < 400) {
     G<int>(0x06046198) = G<int>(0x06046198) + 1;
   } else {
     f_060254ba(0x1e, 0);
@@ -369,6 +393,7 @@ void f_06030e48(int param_1)
   CodeRef{G<uint>(0x060d00cc)}();
   CodeRef{G<uint>(0x060d00cc)}();
   if (!rate::full()) {  // (60 Hz: the timer counts ticks; the odd pass's redraw only draws, game/rate.h)
+    if (G<int>(0x060460e8) == 0) G<uint>(param_1 + 8) = 0;  // (the scene ended on this pass)
     return;
   }
   if (G<int>(param_1 + 0x48) == 0) {

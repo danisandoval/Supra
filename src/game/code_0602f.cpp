@@ -1,6 +1,7 @@
 // Ported from the decompiled main program (docs/porting.md): functions at 0x0602F000-0x0602FFFF, in address order.
 #include "game/functions.h"
 #include "game/port.h"
+#include "game/rate.h"
 
 namespace spe::game {
 
@@ -530,7 +531,7 @@ undefined4 f_0602fcc0()
     return 0;
   }
   CodeRef{routine}();
-  G<int>(0x06046184) = G<int>(0x06046184) + 1;
+  if (rate::last_field()) G<int>(0x06046184) = G<int>(0x06046184) + 1;
   return G<undefined4>(0x060460e8);
 }
 
@@ -552,9 +553,12 @@ void f_0602fcf4(undefined4 param_1)
   };
   auto end = []() { CodeRef{G<uint>(0x060d00cc)}(); };
   const bool first_view = G<int>(0x060461b0) == 1;
+  // (60 Hz, game/rate.h: both passes draw, the odd one half way to the next pose (code_06032.cpp actor_pose); the
+  // values not drawn move here, and all of them step once a tick)
+  auto step = [](uint addr) { return rate::last_field() ? (int)G<sbyte>(addr) : 0; };
 
   if (first_view && G<int>(0x06046184) < 0xaf) {
-    G<short>(0x0604616c) = (short)(G<short>(0x0604616c) + G<sbyte>(0x0604617c));
+    G<short>(0x0604616c) = (short)(G<short>(0x0604616c) + step(0x0604617c));
   }
   else {
     begin(view);
@@ -569,11 +573,11 @@ void f_0602fcf4(undefined4 param_1)
     end();
   }
   else {
-    G<short>(0x0604616e) = (short)(G<short>(0x0604616e) + G<sbyte>(0x0604617d));
+    G<short>(0x0604616e) = (short)(G<short>(0x0604616e) + step(0x0604617d));
   }
   if (0x14 < G<int>(0x06046184)) {
     if (first_view && G<int>(0x06046184) < 0xaf) {
-      G<short>(0x06046170) = (short)(G<short>(0x06046170) + G<sbyte>(0x0604617e));
+      G<short>(0x06046170) = (short)(G<short>(0x06046170) + step(0x0604617e));
     }
     else {
       begin(view + 0x20);
@@ -585,7 +589,7 @@ void f_0602fcf4(undefined4 param_1)
   begin(view + 0x30);
   if (0x14 < G<int>(0x06046184)) {
     if (first_view && 0x70 < G<int>(0x06046184) && G<short>(0x06046172) < 0x142) {
-      G<short>(0x06046172) = (short)(G<short>(0x06046172) + G<sbyte>(0x0604617f));
+      G<short>(0x06046172) = (short)(G<short>(0x06046172) + step(0x0604617f));
       f_06032a6e(G<uint>(curves + 12), 0x142, 0, param_1);
       if (G<short>(0x06046172) == 0x5a) {
         G<short>(0x06046172) = 0x142;
@@ -598,7 +602,7 @@ void f_0602fcf4(undefined4 param_1)
   }
   end();
   if (first_view && 0xad < G<int>(0x06046184)) {
-    G<short>(0x06046174) = (short)(G<short>(0x06046174) + G<sbyte>(0x06046180));
+    G<short>(0x06046174) = (short)(G<short>(0x06046174) + step(0x06046180));
     if (G<short>(0x06046174) == 0x5a) {
       G<short>(0x06046174) = 0x142;
     }
@@ -626,7 +630,10 @@ void f_0602ff7c()
   Ptr<int> mark = frame.alloc<int>(3);
   uint pos = G<uint>(0x06006790);
   uint ang = G<uint>(0x06006794);
-  auto turn = [&](int delta) { G<uint>(ang + 4) = CodeRef{G<uint>(0x060d00b0)}(G<int>(ang + 4) + delta); };
+  // (60 Hz, game/rate.h: the camera turns and moves half a step on each pass; its shots change at the end of a tick)
+  auto turn = [&](int delta) { G<uint>(ang + 4) = CodeRef{G<uint>(0x060d00b0)}(G<int>(ang + 4) + rate::half(delta)); };
+  const bool last = rate::last_field();
+  const int sub = rate::sub() << 15;
   auto car = [&](Ptr<int> v, int dx, int dz) {
     v[0] = G<int>(0x060460ec) + dx;
     v[1] = G<int>(0x060460f0) + 0x10000;
@@ -646,32 +653,34 @@ void f_0602ff7c()
     }
     else if (state == 2) {
       turn(-0x2e9);
-      G<int>(pos + 4) = G<int>(pos + 4) + 0x13c;
-      int dx = (int)f_06018b08(0x5e, (G<int>(0x06046184) - 0x6b) * 0x10000);
+      G<int>(pos + 4) = G<int>(pos + 4) + rate::half(0x13c);
+      int dx = (int)f_06018b08(0x5e, (G<int>(0x06046184) - 0x6b) * 0x10000 + sub);
       car(from, -dx - 0x14ccc, 0);
       car(mark, 0, 0);
       move(0x0603f160);
       f_0602fb7c(mark);
-      if (G<int>(0x06046184) == 0x13a) {
+      if (last && G<int>(0x06046184) == 0x13a) {
         G<int>(0x06046190) = G<int>(0x06046190) + 1;
       }
       return;
     }
     else if (state == 3) {
       turn(-0x12a);
-      G<int>(pos + 4) = G<int>(pos + 4) + 0x1da;
-      int dx = (int)f_06018b08(0x5e, (G<int>(0x06046184) - 0x13a) * 0x10000);
+      G<int>(pos + 4) = G<int>(pos + 4) + rate::half(0x1da);
+      int dx = (int)f_06018b08(0x5e, (G<int>(0x06046184) - 0x13a) * 0x10000 + sub);
       car(from, dx - 0x19999, 0);
       car(mark, 0, 0);
       move(0x0603f160);
       f_0602fb7c(mark);
-      if (G<int>(0x06046184) == 0x209) {
+      if (last && G<int>(0x06046184) == 0x209) {
         G<int>(0x06046190) = G<int>(0x06046190) + 1;
       }
       return;
     }
     else if (state == 4) {
-      G<uint>(ang + 4) = CodeRef{G<uint>(0x060d00b0)}(f_06018b94(G<int>(ang + 4) - 0x3243f, 0xcf0000));
+      if (rate::full()) {
+        G<uint>(ang + 4) = CodeRef{G<uint>(0x060d00b0)}(f_06018b94(G<int>(ang + 4) - 0x3243f, 0xcf0000));
+      }
       car(from, -0x14ccc, 0);
       car(mark, 0, 0);
       move(0x0603f160);
@@ -684,12 +693,12 @@ void f_0602ff7c()
       return;
     }
     // states 0 and 1
-    G<int>(pos + 4) = G<int>(pos + 4) - 0x4c8;
+    G<int>(pos + 4) = G<int>(pos + 4) - rate::half(0x4c8);
     car(from, -0x14ccc, 0);
     car(mark, 0, 0);
     move(0x0603f160);
     f_0602fb7c(mark);
-    if (G<int>(0x06046184) == 0x6b) {
+    if (last && G<int>(0x06046184) == 0x6b) {
       G<int>(0x06046190) = G<int>(0x06046190) + 1;
     }
   }
@@ -707,7 +716,7 @@ void f_0602ff7c()
       car(mark, 0x219, 0);
       move(0x0603f168);
       f_0602fb7c(mark);
-      if (G<int>(0x06046184) == 0xc9) {
+      if (last && G<int>(0x06046184) == 0xc9) {
         G<int>(ang + 4) = -G<int>(ang + 4);
         G<int>(0x06046190) = G<int>(0x06046190) + 1;
       }
@@ -719,7 +728,7 @@ void f_0602ff7c()
       turn(0x606);
       move(0x0603f168);
       f_0602fb7c(mark);
-      if (G<int>(0x06046198) == 0x13b) {
+      if (last && G<int>(0x06046198) == 0x13b) {
         G<int>(0x06046190) = G<int>(0x06046190) + 1;
         int c = (int)CodeRef{G<uint>(0x060d00a8)}(G<int>(ang + 4), 0x30000);
         int cc = (int)f_06018b08(c, c);
@@ -732,9 +741,9 @@ void f_0602ff7c()
     }
     else if (state == 4) {
       if (G<int>(0x06046194) != 0) {
-        G<int>(0x060461a8) = G<int>(0x060461a8) + 0x164;
-        G<int>(pos) = G<int>(pos) + G<int>(0x060461a8);
-        G<int>(pos + 8) = G<int>(pos + 8) + G<int>(0x06046100) - 0x1da12;
+        G<int>(0x060461a8) = G<int>(0x060461a8) + rate::half(0x164);
+        G<int>(pos) = G<int>(pos) + rate::half(G<int>(0x060461a8));
+        G<int>(pos + 8) = G<int>(pos + 8) + rate::half(G<int>(0x06046100) - 0x1da12);
         car(mark, 0, 0);
         f_0602fb7c(mark);
         return;
@@ -753,12 +762,12 @@ void f_0602ff7c()
     }
     // states 0 and 1
     turn(-0x5a3);
-    G<int>(pos + 4) = G<int>(pos + 4) - 0x132;
+    G<int>(pos + 4) = G<int>(pos + 4) - rate::half(0x132);
     car(from, -0x18000, 0x20000);
     car(mark, 0, 0);
     move(0x0603f168);
     f_0602fb7c(mark);
-    if (G<int>(0x06046184) == 0x6b) {
+    if (last && G<int>(0x06046184) == 0x6b) {
       G<int>(0x06046190) = G<int>(0x06046190) + 1;
     }
   }

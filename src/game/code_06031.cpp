@@ -59,6 +59,7 @@ void f_060310a8(int param_1)
     CodeRef{G<uint>(0x060d00cc)}();
   }
   if (!rate::full()) {  // (60 Hz: the timer counts ticks; the odd pass's redraw only draws, game/rate.h)
+    if (G<int>(0x060460e8) == 0) G<uint>(param_1 + 8) = 0;  // (the scene ended on this pass)
     return;
   }
   if (G<int>(param_1 + 0x48) == 0) {
