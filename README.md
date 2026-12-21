@@ -9,7 +9,7 @@ the original game, field for field, with a high-resolution widescreen picture, a
 
 ### How Supra was made
 
-Supra was built by its author with AI coding agents (Anthropic's Claude) working under strict, automated checks. The
+Supra was built with AI coding agents (Anthropic's Claude) working under strict, automated checks. The
 game's SH-2 program was decompiled with Ghidra and hand-ported, function by function, to new C++. Every mode and
 every screen was compared, frame by frame and by memory, against the original game running in an emulator
 (Mednafen's Saturn core in BizHawk), saves included, byte for byte.
@@ -154,7 +154,7 @@ from.
   others) to read the disc image.
 - [DirectX Shader Compiler](https://github.com/microsoft/DirectXShaderCompiler) to build the shaders.
 - [Stratos](https://github.com/danisandoval/Stratos) (Sega Rally Championship) and
-  [Kamata](https://github.com/danisandoval/Kamata) (Ridge Racer V), the author's earlier ports, for the engine, the
+  [Kamata](https://github.com/danisandoval/Kamata) (Ridge Racer V), my earlier ports, for the engine, the
   PC features and the Direct3D 12 layer.
 - [Ghidra](https://github.com/NationalSecurityAgency/ghidra) to read the game's program, and
   [BizHawk](https://github.com/TASEmulators/BizHawk) with Mednafen's Saturn core as the reference Supra was checked
