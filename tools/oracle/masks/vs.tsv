@@ -1,0 +1,22 @@
+# VS RACE's masks (to_vs.inp; gates vs*), on top of menu.tsv's and the race's. In 1-player modes the car select's
+# overlay (SRCSCARU, SRCSCAVU) overwrites the end of TITLEUSA's work area; VS RACE's does not, so the words TITLEUSA
+# left when its screens ended stay in RAM through the VS race. Each is a per-pass counter (or drawn from one) that
+# stopped a pass or two off the oracle's: the screens' presses land a pass apart (the port's passes run from its
+# instant loads and the skipped clock check, B0002, B0006; menu.tsv's 0x06075330 and 0x060757DC likewise).
+# start	end (exclusive)	reason
+06075294	06075298	the title's PRESS START countdown (0x06064DE0, -1 a pass): stopped at the press, a pass apart (B0002, B0006)
+060752d4	060752d6	the pads' auto-repeat counts (0x06064694, mod 7 a pass): a pass apart when TITLEUSA ended (B0002, B0006)
+060756e0	06075700	the main menu's cycled colours (0x06068F58), drawn from the counter below (B0002, B0006)
+06075760	06075764	the main menu's colour-cycle counter (0x06068F58, +1 a pass): one pass more in the port's menu (B0002, B0006)
+# The split-screen race (go + 30 and + 300, paired by the pass counter, --vdp1-lag 2), on top of race.tsv, round1.tsv
+# and drive.tsv.
+060472cc	060472d0	player 2's map-marker heading in NBG3's scroll shadow (0x0602B3D4 from 0x06026984): as player 1's 0x060472B8 (B0004)
+06047f00	06047f30	SH-2 stack leftovers under the live frames, deeper than race.tsv's (the second view's calls; the port's locals are native)
+# Both players steering (vsdrive.inp; gates vsd_go300/2000/4500): the same split, words set per view. The race
+# itself reconverges: vsd_end and vsd_res200 are equal with none of these masks hit.
+06046cac	06046cb4	the camera's car order (0x06036FCC: the view's player first): P1's view in the oracle's mid-pass dump, P2's at the port's pass end (B0003)
+06042604	06042608	one byte a few counts off (0x96/0x93, 0xBB/0xC7) in the 0x060426xx camera block, only in the split screen; inferred per view (B0003; not traced to its writer)
+06042610	06042620	four per-view flags (0x40 on the view in hand), swapped between the two dumps as the car order above (B0003)
+060426ac	060426b4	the view in hand's camera words next to the camera spring (round1.tsv's 0x06042680 class; B0003)
+060d93b4	060d93e4	M2E's camera words of the view in hand (replay.tsv's class; B0003)
+060d90a0	060d90b0	M2E's window of the view in hand (0x060D0640: rect, centre, half extents): the port's pass ends on the bottom view, the oracle's mid-pass dump is between the two (B0003)

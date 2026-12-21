@@ -1,0 +1,14 @@
+# The bonus content (owner, 2026-12-16), with the unlock bytes 0x06004E14..17 poked to 01 01 04 04 at the first-run
+# screens' ARE YOU SURE (state .../00000029; gates.ps1 pokes both sides: a replay-layer shortcut, as a won game leaves them).
+# The first-run answers and the title as to_race.inp, then:
+# CHAMPIONSHIP (Saturn side): SELECT CAR left to the Toyota Supra, Z: the Toyota Celica GT-Four; AT; the qualifying heat with no input.
+1300-1305 P1_A                # CORRECT? YES
+1700-1705 P1_Start            # longitude: the default
+2200-2205 P1_Start            # nationality: USA
+2500-2505 P1_A                # ARE YOU SURE? YES
+3100-3105 P1_Start            # title: PRESS START
+3400-3405 P1_Start            # main menu: CHAMPIONSHIP
+3900-3903 P1_Left             # SELECT CAR: Toyota Supra
+4030-4032 P1_Z                # Toyota Celica GT-Four
+4150-4155 P1_Start
+4300-4305 P1_Start            # AT

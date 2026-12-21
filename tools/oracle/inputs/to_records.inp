@@ -1,0 +1,20 @@
+# From power-on to RECORDS: to_race.inp's first-run answers and title, the main menu (screen 0x08, oracle 3232)
+# moved down 4 items, Start; then the tables (Right: the next class, Down: the Saturn side, Z: the rows below) and B
+# back to the main menu (oracle run rec3).
+1300-1305 P1_A                # CORRECT? YES
+1700-1705 P1_Start            # longitude: the default
+2200-2205 P1_Start            # nationality: USA
+2500-2505 P1_A                # ARE YOU SURE? YES
+3100-3105 P1_Start            # title: PRESS START
+3340-3342 P1_Down             # main menu: next item
+3365-3367 P1_Down             # main menu: next item
+3390-3392 P1_Down             # main menu: next item
+3415-3417 P1_Down             # main menu: next item
+3480-3485 P1_Start            # main menu: RECORDS
+3900-3905 P1_Right            # the next table
+4100-4105 P1_Right
+4300-4305 P1_Right
+4500-4505 P1_Down             # the Saturn side
+4700-4705 P1_Right
+4900-4905 P1_Z                # the rows below
+5100-5105 P1_B                # back

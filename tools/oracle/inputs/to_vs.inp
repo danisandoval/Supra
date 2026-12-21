@@ -1,0 +1,18 @@
+# VS RACE (2-player split screen): to_race.inp's first-run answers and title, the main menu (screen 0x08, oracle 3232)
+# moved down 2 items, Start; then both players take each default of the VS RACE screen (oracle run vs2: Toyota Supra
+# both, AT, Country Circuit, 3 laps, boost on, no delayed start; the screen's steps at 3923, 4070 and 4076, the race
+# set-up at 4594) and, from the go (oracle 5393), hold the gas (B) without steering: the two cars run into the first
+# bend's wall side by side (collisions and both views in lockstep).
+1300-1305 P1_A                # CORRECT? YES
+1700-1705 P1_Start            # longitude: the default
+2200-2205 P1_Start            # nationality: USA
+2500-2505 P1_A                # ARE YOU SURE? YES
+3100-3105 P1_Start            # title: PRESS START
+3340-3342 P1_Down             # main menu: next item
+3365-3367 P1_Down             # main menu: next item
+3480-3485 P1_Start            # main menu: VS RACE (2-player split screen)
+3900-3905 P1_Start,P2_Start   # VS RACE: the default, both players
+4100-4105 P1_Start,P2_Start   # the default, both players
+4300-4305 P1_Start,P2_Start   # the default, both players
+4500-4505 P1_Start,P2_Start   # START
+5393-6400 P1_B,P2_B           # the go: gas, both players

@@ -1,0 +1,7 @@
+# The bonus content gates' masks (gates bon_*; compare.py --masks), on top of each gate's mode masks.
+# start	end (exclusive)	reason
+06047f00	06047f20	SH-2 stack leftovers under the live frames, a little deeper than carsel.tsv's 0x06047E80-F00 on Urban Circuit (the port's call history differs: its locals are native)
+# The car select after the Z car is chosen (bon_zsel): the turntable runs from the screen's first pass, which came earlier in the port (B0006, as carsel.tsv's 0x06077884 and 0x060778B0)
+06077864	06077868	SRCSCARU's work word beside the auto-repeat count: follows the turntable's phase (B0006)
+060778d0	060778d4	the turntable's computed angle (0x1606F288's sine of the heading, per panel): the heading counts from the screen's first pass (B0006)
+060dd860	060dda60	the shown car's vertices as M2E transforms them by that angle (follows 0x060778D0)

@@ -1,0 +1,19 @@
+# The bonus content (owner, 2026-12-16), with the unlock bytes 0x06004E14..17 poked to 01 01 04 04 at the first-run
+# screens' ARE YOU SURE (state .../00000029; gates.ps1 pokes both sides: a replay-layer shortcut, as a won game leaves them).
+# The first-run answers and the title as to_race.inp, then:
+# The ARCADE SIDE (Right on the title), GRAND PRIX (mode 3): Opel Calibra V6, AT, SELECT COURSE right 3 to Urban Circuit (EXTRA ROUND), no input.
+1300-1305 P1_A                # CORRECT? YES
+1700-1705 P1_Start            # longitude: the default
+2200-2205 P1_Start            # nationality: USA
+2500-2505 P1_A                # ARE YOU SURE? YES
+3100-3105 P1_Start            # title: PRESS START
+3040-3043 P1_Right            # title: ARCADE SIDE
+3400-3401 P1_Down
+3480-3481 P1_Down             # main menu: GRAND PRIX
+3560-3565 P1_Start
+4000-4005 P1_Start            # SELECT CAR: Opel Calibra V6
+4150-4155 P1_Start            # AT
+4500-4503 P1_Right            # SELECT COURSE
+4650-4653 P1_Right
+4800-4803 P1_Right
+4950-4955 P1_Start            # Urban Circuit

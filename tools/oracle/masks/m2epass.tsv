@@ -1,0 +1,3 @@
+# M2E's per-pass result word on its own, for race gates whose dump lands mid-pass (as gameover.tsv masks it):
+# optr_r1go2500, the OPTIONS race's Round 1 +2500 (2026-12-17: port 1 / oracle 0, the oracle a pass ahead; B0003).
+060d90c0	060d90c4	M2E's per-pass result word (0x060D60E8 via 0x060D0270): one pass ahead in the oracle's mid-pass dump (B0003)

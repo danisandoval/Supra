@@ -1,0 +1,16 @@
+# Work-RAM ranges ramdiff.py leaves out of a port/oracle compare: memory the port does not model byte for byte.
+# start	end (exclusive)	reason
+# Every game needs its own list; each line says why the range is not compared. Typical entries, from Stratos
+# (Stratos's tools\oracle\ram_masks.tsv): BIOS work and both SH-2 stacks (0x06000000-0x06004000), the
+# backup-library code and work area the BIOS copies in, the peripheral and GFS libraries' work areas (their native
+# stand-ins keep the contract, not the bytes), and words the game writes but never reads.
+06000000	06004000	BIOS work, IP.BIN, vector tables and both SH-2 stacks (master stack top 0x06002000)
+06047200	06047250	sound command queue and interface: the driver's stand-in takes commands at once (debt B0001)
+06006bd8	06006bdc	fields counted by the sprite-end handler 0x0601FD5C since init: CD read time (3 in the port, 0x1C on the oracle at 0/1)
+06042634	06042638	the same count, kept for the play time (0x06021D52): CD read time
+# The skipped internal-clock check (owner, 2026-12-15; debt B0002): the oracle shows it for as long as the player
+# takes, so the counts it runs up differ from the port's by that time.
+06075290	06075294	TITLEUSA's pass count 0x06075290: the clock screen's passes (B0002)
+060757d4	060757dc	the clock screen's two blink counters (0x0606C8C8 / 0x0606C912 count them while it shows) (B0002)
+060425d4	060425d8	1.BIN's frame counter: the clock screen's passes (B0002)
+06041874	06041878	VDP2 buffer index, flipped each pass by 0x0603AC04: the parity of the clock screen's passes (B0002)

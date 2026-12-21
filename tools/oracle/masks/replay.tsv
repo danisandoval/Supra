@@ -1,0 +1,10 @@
+# The replay's masks (REPLAY YES, to_replay.inp; LIVE.BIN, tag 5), on top of race.tsv and round1.tsv. Gates
+# replayheat300 and replayr1_1500: the replayed heat's / Round 1's go + K, paired by the pass counter (compare.py
+# --pass 060425d4:4, --port-lag -2, --vdp1-lag 0). The cars, the course objects and the VDP1 list are equal; these
+# words are the replay camera's, which LIVE.BIN updates at the start of its pass: the oracle's dump falls after that
+# update and before the cars (B0003), so they equal the port's next pass (checked: --port-lag 0 makes both ranges
+# equal at replayheat300).
+# start	end (exclusive)	reason
+06071fac	06072078	LIVE.BIN's replay camera (its position, target and view words), set early in each pass: one pass ahead in the oracle's mid-pass dump (B0003; equal to the port's next pass)
+060d0214	060d025c	M2E's view matrix and its copies built from the replay camera early in the pass: one pass ahead in the oracle's mid-pass dump (B0003; equal to the port's next pass)
+060d93b4	060d93d8	M2E's camera words (the view matrix's translation and scale) from the same update: one pass ahead in the oracle's mid-pass dump (B0003; equal to the port's next pass)

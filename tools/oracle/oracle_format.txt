@@ -1,0 +1,5 @@
+# The oracle scripts' fingerprint (tools/oracle/oracle_cache.py check, run first by gates.ps1): ORACLE_FORMAT in
+# trace.lua and the hash of run_trace.ps1, trace.lua and bizhawk_sync.ps1 without comments. Rewritten by `oracle_cache.py
+# fingerprint` after a decision: bump the format when what a pass records changed.
+format 1
+code a48ac6f21c59dac584effa9eb59d6c84defb5b24

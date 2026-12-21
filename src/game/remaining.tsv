@@ -1,0 +1,111 @@
+# The port's hand-kept classes for tools/port/remaining.py (committed: it describes the port's code, not the game's).
+# Tab-separated; '#' starts a comment. Lines before any `program <file>` line apply to the first program.
+#   lib          <lo>              SDK library code starts here (stand-ins in lib_*.cpp; docs/porting.md rule 8)
+#   game_in_lib  <lo> <hi>         game code inside the library range
+#   lib_span     <lo> <hi>         an SDK library block elsewhere in the program (hi exclusive)
+#   resident     <file> <base>     a program loaded together with the others listed (anywhere in the file)
+#   stand_in    <address> <why>   the port replaces the code this entry belongs to, or runs it under another name
+#   save_locked  <address> <why>   reached only with a save the pinned save RAM lacks
+#   data         <address> <why>   a literal's target remaining.py takes for code that the game only reads
+# Stratos's, for an example: lib 06034000; game_in_lib 06034614 06035180; stand_in 06017ab0 the slave CPU's loop
+# (src/game/slave.cpp installs the vector only; no slave runs).
+# The programs resident together on the front end (D0002): their calls into each other seed each one's graph. The
+# race overlays go here when they are mapped (a program at a base another one shares is not resident with it).
+resident	0.BIN	06009000
+resident	0STC/1.BIN	06018000
+resident	0STC/TITLEUSA.BIN	06063000
+resident	0STC/M2E_STCF.BIN	060d0000
+# The race's overlays (D0002), resident with 0.BIN, 1.BIN and M2E (a program whose image overlaps another's is skipped
+# as the other's caller: they are never in RAM together).
+resident	0STC/SRCSCARU.BIN	0606e000
+resident	0STC/SRCSCAVU.BIN	0606e000
+resident	0STC/LIVE.BIN	06071000
+resident	0STC/SRPBRAIN.BIN	06077000
+resident	0STC/GAMEOVER.BIN	06084000
+resident	0STC/SRCRSLTU.BIN	06088000
+# Code overlays that share addresses with TITLEUSA (0x06063000-0x0607528C) or each other: their functions are named and
+# registered at (tag << 28) | address, and a call goes to the one whose bytes are in RAM (D0002 "Overlays in the
+# port"; tools/port/export.py, sat::Machine::resolve_code). SRCSCARU 0x0606E000-0x06076850 (the car select and the
+# race's set-up screens), SRCSCAVU 0x0606E000-0x060733F6 (its VS-race counterpart), LIVE 0x06071000-0x06072380.
+overlay	0STC/SRCSCARU.BIN	0606e000	1
+overlay	0STC/SRCSCAVU.BIN	0606e000	3
+overlay	0STC/LIVE.BIN	06071000	5
+# 0.BIN (the first program): the CD block driver (CDC_*, libfind: Stratos's lib_cdc.cpp) and GFS (lib_gfs.cpp), which
+# the port replaces. The CD command layer from 0x0600F000 (0x06011390 and the state block) is ported natively and
+# stays game code.
+lib_span	0600b860	0600f000
+# 0x0600F000-0x06014xxx is game-side middleware the port runs as ported code (the CD command layer's state, the ADX
+# decoders, the stream ring and the sound-bank reader), with three SDK islands inside it (2026-12-16; the 0.BIN lane's
+# workers flagged 0x0601138C-0x0601447E as one span: autoport's span rule merged the islands across the middleware):
+# - the CD block command senders 0x0601138C-0x06011438 (callers: the CDC driver in the span above; 0x0600B5A4's call
+#   is one of the interrupt-mask steps its port drops);
+# - the stream reader's GFS file source 0x0601306C-0x06013240 (the type-0 handlers of the source table at
+#   0x060147DC; they only call GFS internals). The port's streams use the memory source (type 2, 0x0601224E...); a
+#   stream opened on a GFS file would stop on 0x0601306C's stub, and then needs a lib_gfs.cpp stand-in;
+# - the SH-2 DMA channel and cache helpers 0x06014396-0x060144A0 (CHCR enable / disable / end, cache purge). The port
+#   has no DMA controller: their callers (0x06011756, 0x060120CC, 0x0601196C, 0x060121C2, the stream copy, not yet
+#   ported) must do the transfer natively where they program it.
+lib_span	0601138c	06011438
+lib_span	0601306c	06013240
+lib_span	06014396	060144a0
+# The DMA end test 0x060143D8 has a stand-in (src/game/lib_dma.cpp: always ended); 0x060121C2 is ported by hand, and
+# 0x060120CC copies natively in place of the DMAC set-up 0x06014270 / 0x060142B8 (SDK, outside the span above).
+stand_in	06014270	DMAC set-up: 0x060120CC copies natively
+stand_in	060142b8	DMAC set-up: 0x060120CC copies natively (its other caller 0x06011756 is in the SDK span)
+# The compiler library's double cos and sqrt (0x060094EC, 0x06009E98) are computed natively (code_06009.cpp): the
+# extended-precision code under them, which passes 96-bit operands on the stack, is not ported.
+stand_in	0600a38c	cos in extended precision: 0x060094EC computes it natively
+stand_in	0600a0c4	sqrt in extended precision: 0x06009E98 computes it natively
+stand_in	0600a1f8	extended to double: the native cos and sqrt return doubles
+stand_in	0600941c	extended-precision library under the native cos and sqrt (operand copy)
+stand_in	0600a56c	extended-precision library under the native cos and sqrt (add)
+stand_in	0600a6b0	extended-precision library under the native cos and sqrt (divide)
+stand_in	0600a778	extended-precision library under the native cos and sqrt (classify)
+stand_in	0600a81c	extended-precision library under the native cos and sqrt (wrapper)
+stand_in	0600a86c	extended-precision library under the native cos and sqrt (wrapper)
+stand_in	0600a932	extended-precision library under the native cos and sqrt (multiply)
+stand_in	0600a9f4	extended-precision library under the native cos and sqrt (multiply-add loop)
+stand_in	060144c0	extended-precision library under the native cos and sqrt (an rts its wrappers call)
+# 0.BIN's task switch on the FRT (service slots +0x224 / +0x22C, words 0x06014A5C / 0x06014A64 of the table 0x0600B060
+# installs): no program calls those slots (every export searched, 2026-12-17: only +0x204 of the 0x2xx slots is
+# called), so their generated stops stay; they save and swap r15/SR/PR, which has no native meaning.
+stand_in	0600aa6c	service +0x224, the task switch: no program calls the slot (the generated stop stays)
+stand_in	0600aa88	the task switch's resume point (0x0600aa6c / 0x0600b4cc): no program calls them
+stand_in	0600b4cc	service +0x22C, the FRT-timed task start: no program calls the slot (the generated stop stays)
+
+program	0STC/M2E_STCF.BIN
+# Jump targets inside M2E's polygon clipper that Ghidra made functions: ported inline in src/game/m2e_clip.cpp.
+stand_in	060d4dec	inline in m2e_clip.cpp (clip_screen)
+stand_in	060d4ea6	inline in m2e_clip.cpp
+stand_in	060d4ef2	inline in m2e_clip.cpp
+stand_in	060d4f58	inline in m2e_clip.cpp
+stand_in	060d4f8a	inline in m2e_clip.cpp
+stand_in	060d4fa4	inline in m2e_clip.cpp
+stand_in	060d4fd6	inline in m2e_clip.cpp
+stand_in	060d5adc	inline in m2e_clip.cpp
+stand_in	060d5b28	inline in m2e_clip.cpp
+stand_in	060d5b36	inline in m2e_clip.cpp
+stand_in	060d5b82	inline in m2e_clip.cpp
+stand_in	060d5bb8	inline in m2e_clip.cpp
+stand_in	060d5c04	inline in m2e_clip.cpp
+stand_in	060d5cac	inline in m2e_clip.cpp
+stand_in	060d5ce8	inline in m2e_clip.cpp
+stand_in	060d5cf8	inline in m2e_clip.cpp
+stand_in	060d5d82	inline in m2e_clip.cpp
+stand_in	060d5d9e	inline in m2e_clip.cpp
+stand_in	060d5db8	inline in m2e_clip.cpp
+stand_in	060d5dca	inline in m2e_clip.cpp
+stand_in	060d5dda	inline in m2e_clip.cpp
+stand_in	060d5df4	inline in m2e_clip.cpp
+
+program	0STC/1.BIN
+# The backup library's BIOS-call wrappers (BUP_Stat/Write/Read/Dir/SetDate and the enter/leave guards). Until
+# 2026-12-16 this read 0603a140-0603bfc4, the 1.BIN lane's span, which autoport's gap rule had stretched over SCL: the
+# port runs SCL natively as ported code (the VDP2 register shadows, 0x0603A140-0x0603BC98), and the span hid
+# 0x0603B094, an unported SCL function the title reaches.
+lib_span	0603bcd8	0603bfec
+
+program	0STC/SRPBRAIN.BIN
+# 0x06078220 copies 0xC20 bytes from 0x06077018 to 0x06004F04 (its literal pool at 0x06078230): the brain's data block,
+# 0x18 bytes past the 2-byte "function" at 0x06077000, so remaining.py took the literal for code.
+data	06077018	the 0xC20-byte block 0x06078220 copies to 0x06004F04

@@ -1,0 +1,11 @@
+# The screens 0x06028C18 sets up: the trophies (0x06028D68: MASTER OF ARCADE / SATURN SIDE; gates dwp_trophy300,
+# dsm_trophy300) and EXHIBITION's CONGRATULATIONS (0x06028EF0 from 0x0601E73C; gate dwe_congrats500).
+# 0x06028C18 hands 0x060397B2 (service +0x68) a config block on its stack and writes only bytes +0..+6 and the plane
+# pointers of screen 4; the over mode (+7), the flip (+8), the pattern-name word (+10) and, for screen 0x10, the plane
+# pointers are whatever the stack held (the SH-2's leftovers: PNC 0x1740 / 0x9740 on the oracle, the port's own stack
+# 0). The screens use two-word pattern names, so the supplementary bits are not shown: the port's picture equals the
+# oracle's (2026-12-17). The same class as menu.tsv's uninitialised stack byte in CHCTLA's shadow.
+06047268	0604726a	NBG pattern-name control of screen 4 from the block's unset word +10
+0604726c	0604726e	the same for screen 0x10
+06047274	06047276	the plane size / over mode word from the unset byte +7
+06047280	06047284	screen 0x10's plane addresses from the block's unset pointers

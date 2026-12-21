@@ -1,0 +1,18 @@
+# Gate title2's own masks (compare.py --masks; added to ram_masks.tsv for this gate only). The gate dumps the oracle
+# at the attract set-up + 11 (frame 3832), inside the master's pass (debt B0003): these words are mid-pass there.
+# start	end (exclusive)	reason
+06006b2c	06006b30	slot 2's step counter: the oracle's car loop has not reached car 2 yet (B0003)
+06006b3c	06006b40	slot 3's step counter: likewise (B0003)
+06046ecc	06046ed0	the last drawn car's colour pair (0x06037570): an earlier car on the oracle (B0003)
+06040c48	06040c4c	the map marker's pass counter: one step lost on the oracle at the set-up's start (B0004)
+# M2E_STCF's work, mid-build on the oracle (B0003); its result is compared as the VDP1 list (--vdp1-lag 2).
+060d02c0	060d02cc	the last object posted to the slave (0x060D02C8's block)
+060d6124	060d6128	the VDP1 start state (0x060D6124 pending start, 0x060D6125 drawing: cleared at sprite-draw-end)
+060d6c74	060d6c80	the rotations' scratch sine/cosine pair (0x060D6C74, filled by 0x060D6C7C)
+060d9180	060d91e4	the VDP1 list state: buffer half, next command slot 0x060D91A0, colour base, near plane, clip words
+060d9244	060d9288	the screen quad of the polygon in hand (0x060D3FDC)
+060d938c	060d93a0	the MAC's operand words (0x060D6180: 0x060D938C / 0x060D9390) and the current matrix's pointer 0x060D939C
+060d93e8	060d93f0	the master's draw list header (0x060D93E8, the slave job 0x060D3DAC posted by 0x060D8E0C)
+060dd000	060dda30	the projected vertices of the model in hand (16 bytes each)
+060de000	060de100	the block 0x060D647C works on (0x060DE000, the hooks before the scene)
+060df000	060df400	the depth sort's bucket counts (0x060DF000-0x060DF3FF)

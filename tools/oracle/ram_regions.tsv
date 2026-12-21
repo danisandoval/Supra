@@ -1,0 +1,12 @@
+# The work RAM-H regions tools/oracle/screens.py reports per screen: <name> <start> <end> (hex, end exclusive).
+# None given: all of work RAM-H as one region. The port names its game's own once it has mapped them; Stratos's:
+#   menu 060A8800 060A8E00   (menu handler, menu and record state)
+#   game 060AA000 060AB000   (vblank state, mode, race words, pads)
+#   cars 060B0000 060B4000   (car objects)
+# Supra (D0002): 1.BIN's own memory; the BIOS's, 0.BIN's libraries' (stand-ins) and the overlays' areas are left out.
+game   06004000 06008000   # 1.BIN's work words below its image: scene 0x06006200, settings, records, pads
+main   06018000 06047fe0   # 1.BIN: image, data and BSS (to 0x06047FF0, less the stack's last words)
+title  06063000 06077000   # TITLEUSA.BIN (the front end): image, data and BSS (to 0x06076610), up to SRPBRAIN
+m2e    060d0000 060e0000   # M2E_STCF: image and work
+brain  06077000 06079f5c   # SRPBRAIN.BIN (the AI drivers), loaded for the races
+rslt   06088000 0608aa7a   # SRCRSLTU.BIN (the round and Championship results), loaded after every round

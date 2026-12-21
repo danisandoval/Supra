@@ -1,0 +1,18 @@
+# The SATURN SIDE's master screen (D0007 amended): the unlock bytes 0x06004E14..17 poked to 00 01 00 03 at the first-run
+# ARE YOU SURE (the Saturn Championship won and an A.I. round with car code 11 done: 0x0601D66E's E17 = 3), then
+# to_race.inp's Championship with no input (the gated path of over60 / menu2_30: Round 1 retired, GAME OVER). There
+# 0x06028D68 sees E17 = 3: the trophy, CONGRATULATIONS! MASTER OF SATURN SIDE (E17 = 4, oracle 13125); A goes on
+# (0x06028DE4); the Championship results, REPLAY NO (the save), GAME OVER, the main menu. The game's own A.I. route
+# (code 11 through a Saturn Championship) is not driven: the A.I. car times out in Round 1 on the oracle (run ux11d).
+# Alignment run ums4.
+1300-1305 P1_A                # CORRECT? YES
+1700-1705 P1_Start            # longitude: the default
+2200-2205 P1_Start            # nationality: USA
+2500-2505 P1_A                # ARE YOU SURE? YES
+3100-3105 P1_Start            # title: PRESS START
+3400-3405 P1_Start            # main menu: CHAMPIONSHIP
+3900-3905 P1_Start            # SELECT CAR: the first (Opel Calibra V6)
+4050-4055 P1_Start            # TRANSMISSION: AT
+13600-13605 P1_A              # CONGRATULATIONS! MASTER OF SATURN SIDE
+14500-14505 P1_Right          # Championship RESULTS: REPLAY YES -> NO
+14560-14565 P1_Start          # REPLAY NO

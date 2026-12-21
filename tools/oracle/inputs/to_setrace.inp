@@ -1,0 +1,44 @@
+# A Championship race with a CAR SET UP car: to_setup.inp (NEW CAR saved as CAR 1: slot 0 at 0x06004EC0, car code 0,
+# the AT bank, three sliders moved; EXIT to the main menu, oracle 6009), then the main menu back up to CHAMPIONSHIP,
+# Start; the car select (SRCSCARU) on its first car (code 0; it opens on index 2), Start: step 6 finds the set-up (0x06038B26 over the four
+# slots), step 7 asks to use it (Up = yes, Start), step 8 lists the set-ups (CAR 1, Start), then the race with no input.
+1300-1305 P1_A                # CORRECT? YES
+1700-1705 P1_Start            # longitude: the default
+2200-2205 P1_Start            # nationality: USA
+2500-2505 P1_A                # ARE YOU SURE? YES
+3100-3105 P1_Start            # title: PRESS START
+3340-3342 P1_Down             # main menu: next item
+3365-3367 P1_Down             # main menu: next item
+3390-3392 P1_Down             # main menu: next item
+3480-3485 P1_Start            # main menu: CAR SET UP
+3700-3705 P1_A                # NEW CAR
+3900-3905 P1_A                # CAR 1
+4100-4105 P1_A                # the car (AlfaRomeo 155V6Ti, AT): the slider editor from about 4250
+4400-4403 P1_Right            # FINAL GEAR RATIO
+4440-4443 P1_Right
+4480-4483 P1_Right
+4560-4563 P1_Down             # HANDLING
+4600-4603 P1_Left
+4640-4643 P1_Left
+4720-4723 P1_Down             # TIRES
+4800-4803 P1_Down             # F.SUSPENSION
+4880-4883 P1_Down             # R.SUSPENSION
+4960-4963 P1_Down             # BRAKE
+4980-4983 P1_Right
+5040-5043 P1_Down             # SAVE CAR1: YES
+5200-5205 P1_A                # saved as CAR 1 (LAST MODIFIED 2026 12 15)
+5600-5603 P1_Down             # CAR 2
+5640-5643 P1_Down
+5680-5683 P1_Down
+5720-5723 P1_Down             # EXIT
+5800-5805 P1_A
+6100-6102 P1_Up               # main menu (6009): back up to CHAMPIONSHIP
+6125-6127 P1_Up
+6150-6152 P1_Up
+6250-6255 P1_Start            # CHAMPIONSHIP
+6640-6643 P1_Right            # SELECT CAR (step 5 from 6596) opens on index 2 (0x06006228; Left raises it): two
+6770-6773 P1_Right            # to the right, index 0, car code 0 (the set-up's; a press 80 frames on is lost)
+6900-6905 P1_Start
+7000-7003 P1_Up               # USE A SET UP CAR? (step 7): yes
+7050-7055 P1_Start
+7150-7155 P1_Start            # the set-ups (step 8): CAR 1

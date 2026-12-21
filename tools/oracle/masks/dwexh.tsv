@@ -1,0 +1,6 @@
+# EXHIBITION won, under CONGRATULATIONS! NOW YOU GET SEGA RACING PROTO! (gate dwe_congrats500, on top of trophy.tsv:
+# the screen's set-up is 0x06028C18's, called from 0x06028EF0). The race's cars run on under the screen, not drawn
+# (the VDP1 list holds the screen's 4 commands), and the next race's set-up sets their records again. Paired by pass,
+# the player's car record is equal at the finish + 200 and differs at + 500 (port at rest, oracle still rolling: the
+# drive word 0x060464EC, the wheel words 0x060465A4..): cause not found, open in docs/STATUS.md (2026-12-17).
+060464e4	06046d20	the player's car record and the drive slots, run on under the screen

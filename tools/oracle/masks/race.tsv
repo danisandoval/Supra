@@ -1,0 +1,33 @@
+# The first race's masks (compare.py --masks; gate race3p30: the countdown, race phase 0x0600677C = 3, + 30, --port-lag -2
+# --vdp1-lag 0, scene key with 0x0600677C, aligned on oracle run race5). Classes as in carsel.tsv, attract.tsv, title2.tsv.
+# start	end (exclusive)	reason
+06006bd8	06006bdc	the other vblank-out counter (0x0601FD6C): the oracle's loads take time, the port's are instant (B0005)
+06040b10	06040b14	the countdown sign's scale (0x06023614): it counts from the countdown's start and matches at the event-aligned port field 2719, while the cars and the 3D match at 2717 (the gate's --port-lag -2): the port's grid phase lasts 56 fields, the oracle's 55, so its cars settle one pass longer before the countdown (one-field phase timing, SH-2 timing not modelled: B0003 class)
+06040c48	06040c4c	the map marker's pass counter: the oracle skips a step whenever its VDP1 draw ends late (B0004; the heat gates)
+06041850	06041856	the SCL frame mode 0x06041850 (0x0603A0F2) and its pending flag 0x06041854: they alternate 8 / 0x10 and 1 / 0 every field within a two-field pass (oracle run racego_scl), so the dump's field in the pass picks one (the heat gates); the screen width 0x06041856 is left compared
+0604186c	06041874	the field-phase flags beside the SCL queue (the dump's field within the pass; the heat gates)
+06041878	0604187c	the SCL queue's "ran this field" flag (0x0603AAD2 sets it at vblank-out, 0x0603AC04 clears it): the dump's phase in the field
+060425d4	060425d8	the main loop's pass counter since boot (B0005; the car select's entry pokes the oracle's value, it seeds the car)
+06042634	06042638	the vblank-out counters since their last clear (B0005)
+0604263c	06042644	the two flags the sprite-draw-end step 0x0601FDAC sets: the dump's phase against VDP1's draw end (B0007)
+06042690	06042694	player 1's countdown timer (0x06023AD4's record): on time at the event-aligned field 2719, as 0x06040B10 (the cars one pass ahead of it in the port)
+060427b4	060427d8	the map marker's heading words and the marker-pending flag 0x060427D4 (B0004)
+060472b8	060472c0	the marker heading's copy in the VDP2 register shadow (B0004; the heat gates)
+06047200	06047244	SH-2 stack leftovers under the live frames (the port's call history differs: its locals are native) and the VDP2 register shadow's read-back words (TVSTAT, H and V counters: hardware timing, not modelled)
+06047260	06047262	CHCTLA's shadow (0x060397B2): the bitmap-size bits come from an uninitialised stack byte (no effect, the screens are not bitmaps)
+06047e70	06047f00	SH-2 stack leftovers under the live frames, as above
+# M2E_STCF's work areas, as in title2.tsv (B0003: the oracle's dump falls inside the build of the next list); its
+# result is compared as the VDP1 list (--vdp1-lag 0 here: 453 commands, equal).
+060d02c0	060d02cc	the last object posted to the slave (0x060D02C8's block)
+060d6078	060d607c	the transform's scratch word beside the rotation helpers (written per model)
+060d6124	060d6128	the VDP1 start state (0x060D6124 pending start, 0x060D6125 drawing: cleared at sprite-draw-end)
+060d6c74	060d6c80	the rotations' scratch sine/cosine pair (0x060D6C74, filled by 0x060D6C7C)
+060d90c4	060d90c8	the polygon drawer's scratch word for the model in hand
+060d9180	060d91e4	the VDP1 list state: buffer half, next command slot 0x060D91A0, colour base, near plane, clip words
+060d9244	060d9288	the screen quad of the polygon in hand (0x060D3FDC)
+060d938c	060d93a0	the MAC's operand words (0x060D6180: 0x060D938C / 0x060D9390) and the current matrix's pointer 0x060D939C
+060d93e8	060d93f0	the master's draw list header (0x060D93E8, the slave job 0x060D3DAC posted by 0x060D8E0C)
+060dd000	060de000	the projected vertices of the model in hand (16 bytes each; the race's models are larger than the title's)
+060de000	060de100	the block 0x060D647C works on (0x060DE000, the hooks before the scene)
+060df000	060df400	the depth sort's bucket counts (0x060DF000-0x060DF3FF)
+060778b0	060778b4	SRCSCARU's blink counter (0x160747F4 adds 2 a pass; bit 3 blinks the results text), over SRPBRAIN's area once SRCSCARU is loaded: the port counts from the screen's first field, the oracle part of the window loads (B0006; gates res200, over60, menu2_30, dchamp2900, dover60, dmenu2_30: 0x26-0xD4 passes)

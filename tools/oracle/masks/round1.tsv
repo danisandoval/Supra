@@ -1,0 +1,18 @@
+# Round 1's masks, on top of race.tsv (compare.py --masks tools/oracle/masks/race.tsv,tools/oracle/masks/round1.tsv;
+# gates r1go300 / r1go3000: race phase 0 of Round 1 + K, --port-lag -2 --vdp1-lag 0, aligned on oracle run race5).
+# The cars, the course objects and the VDP1 list are equal at the gate; these words are the oracle's dump inside its
+# two-field pass (B0003): in Round 1 the pass's first part (the handler 0x0601D504, the camera, the tasks) has run on
+# the oracle before the frame ends and its cars come after, while the port runs a whole pass at once. Oracle run
+# r1spring: the player camera's spring 0x06042680/84 equals the port's at every 4th field of race + 0 to + 300 at
+# oracle frame = port field + 2582, one pass from the cars' pairing (+ 2585).
+# start	end (exclusive)	reason
+06040ae8	06040aec	the camera height word 0x06022B1A leaves (the last car's +0x5C): the oracle's is this pass's, after its handler ran (B0003)
+06041944	060419a4	the near cars' rotation records 0x060198C8 builds (cars by 0x06041A04): one pass apart (B0003)
+06042680	0604268c	the player camera's spring (0x0602323A: +0x10 / +0x14) and its heading +0x18 (0x060232D4): one pass apart, equal at the pass pairing above (B0003)
+060428a8	060428b4	task node 0's step counters (nodes of 0x100 bytes from 0x06042868, +0x40 / +0x48): one step apart (B0003)
+060429a8	060429b4	task node 1's step counters, as above (B0003)
+# M2E's per-model work beside race.tsv's: the oracle's slave is inside the next list's build (B0003); its result is
+# compared as the VDP1 list (equal).
+060d90c8	060d9180	M2E's per-model transform and light work words of the model in hand
+060d91e4	060d9244	M2E's clip and projection work words of the polygon in hand
+060d9288	060d9370	M2E's polygon work records of the model in hand (beside the screen quad 0x060D9244)

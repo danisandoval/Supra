@@ -1,0 +1,9 @@
+# After the won Championship's ending (gates dws_res2600 / menu30, dwa_res2600 / menu30), on top of dwin.tsv. The
+# ending's drive (race phase 0 after the EXTRA ROUND) moves the cars and the camera by counters that run from before
+# the podium's load, which the oracle spends 61 more fields in (B0006: load time is not modelled); the cars stop where
+# the ending ends, and nothing reads these records again until the next race sets them up.
+060415bc	060415f8	the ending's camera records
+060417e0	060417e4	the last model's scaled light word (0x06037428), as the ending's last drawn car left it (EXPERT's ending: port 0x8E, oracle 0x99 in its low byte, gates dwp_res2600 / menu30)
+060460d8	060460e0	the ending's drive progress (counts fields from before the load)
+060461cc	06046d20	the eight cars' records and drive slots, as the ending left them
+06046f98	06046f9c	the ending's last camera cut

@@ -1,0 +1,10 @@
+# The front end's menus' own masks (compare.py --masks; gate menu30, main menu = screen 0x08 + 30, --port-lag 2).
+# start	end (exclusive)	reason
+06041878	0604187c	the SCL queue's "ran this field" flag (0x0603AAD2 sets it at vblank-out, 0x0603AC04 clears it): the dump's phase in the field
+0604263c	06042644	the two flags the sprite-draw-end step 0x0601FDAC sets: the dump's phase against VDP1's draw end (B0007)
+06047260	06047262	CHCTLA's shadow (0x060397B2): the bitmap-size bits come from an uninitialised stack byte (0 on the oracle here, 2 at screen 4; no effect, the screens are not bitmaps)
+06075330	06075334	the selection screens' auto-repeat count: one pass short since the first-run screens (the pass the oracle's main loop catches up after a disc load: D0002, B0006)
+060757dc	060757e0	the title's PRESS START strip count (0x0606CA8E): likewise one pass short
+# M2E_STCF's VDP1 state, as in title2.tsv (B0003); its result is compared as the VDP1 list (--vdp1-lag 2).
+060d6124	060d6128	the VDP1 start state (0x060D6124 pending start, 0x060D6125 drawing: cleared at sprite-draw-end)
+060d9180	060d91e4	the VDP1 list state: buffer half, next command slot 0x060D91A0, colour base, near plane, clip words

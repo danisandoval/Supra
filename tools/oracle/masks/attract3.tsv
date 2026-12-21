@@ -1,0 +1,11 @@
+# The attract's fourth cycle, mode 3 (the 8-car demo race, gates attract3_*), on top of attract.tsv and vdp1state.tsv.
+# Paired by the mode's pass counter 0x0607588C (the oracle's load before it is 47 frames against the port's 5 fields,
+# B0006), at frames where the oracle's counter-step frame holds a whole pass (13501-13691; a Fable read of the watch
+# runs att4w / patt4w, 2026-12-17: the cars, camera and accumulators agree on all 521 passes). Static or field phase:
+06041850	06041858	the frame phase words (as race.tsv)
+06041864	0604186c	the SCL write queue's counts (the oracle's catch-up passes after its load, B0005 / B0006)
+06041878	0604187c	the frame phase words (as race.tsv)
+0604263c	06042644	the master's wait flags (as race.tsv, B0003)
+06047260	06047262	the vblank phase word (as carsel.tsv)
+06047d00	06047e00	the SCL write queue's two buffers (stale extra entries in the oracle's after its load, B0005 / B0006)
+06076610	06076618	the sweep scroll left from the title (0x340 against 0x378, as sweep.tsv)

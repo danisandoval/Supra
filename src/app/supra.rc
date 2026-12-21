@@ -1,0 +1,35 @@
+// supra.exe's resources: its icon and the version block. SDL3 takes the exe's first icon for the window and the
+// taskbar, so nothing else sets it. The icon is original art, drawn by tools/make_icon.py (after Stratos's). The
+// release number comes from version.h (the one place it is written).
+#include <winver.h>
+#include "version.h"
+
+1 ICON "supra.ico"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION SUPRA_VERSION_MAJOR, SUPRA_VERSION_MINOR, SUPRA_VERSION_PATCH, 0
+PRODUCTVERSION SUPRA_VERSION_MAJOR, SUPRA_VERSION_MINOR, SUPRA_VERSION_PATCH, 0
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEFLAGS 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", "Supra - a native PC port of Sega Touring Car Championship (needs your own disc)"
+            VALUE "FileVersion", SUPRA_VERSION_TEXT
+            VALUE "InternalName", "supra"
+            VALUE "LegalCopyright", "GPL-3.0; game data not included"
+            VALUE "OriginalFilename", "supra.exe"
+            VALUE "ProductName", "Supra"
+            VALUE "ProductVersion", SUPRA_VERSION_TEXT
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

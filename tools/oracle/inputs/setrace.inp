@@ -1,0 +1,201 @@
+# The set-up car's heat driven (D0004): to_setrace.inp's presses (CAR SET UP's CAR 1 chosen at the car select), then
+# the autopilot's presses (oracle run setr6, sign=-1,look=8,kd=3,dead=0.05) from the go (8213) to the heat's finish
+# (10056). Replayed with no autopilot as run setr7, the port's alignment.
+1300-1305 P1_A                # CORRECT? YES
+1700-1705 P1_Start            # longitude: the default
+2200-2205 P1_Start            # nationality: USA
+2500-2505 P1_A                # ARE YOU SURE? YES
+3100-3105 P1_Start            # title: PRESS START
+3340-3342 P1_Down             # main menu: next item
+3365-3367 P1_Down             # main menu: next item
+3390-3392 P1_Down             # main menu: next item
+3480-3485 P1_Start            # main menu: CAR SET UP
+3700-3705 P1_A                # NEW CAR
+3900-3905 P1_A                # CAR 1
+4100-4105 P1_A                # the car (AlfaRomeo 155V6Ti, AT): the slider editor from about 4250
+4400-4403 P1_Right            # FINAL GEAR RATIO
+4440-4443 P1_Right
+4480-4483 P1_Right
+4560-4563 P1_Down             # HANDLING
+4600-4603 P1_Left
+4640-4643 P1_Left
+4720-4723 P1_Down             # TIRES
+4800-4803 P1_Down             # F.SUSPENSION
+4880-4883 P1_Down             # R.SUSPENSION
+4960-4963 P1_Down             # BRAKE
+4980-4983 P1_Right
+5040-5043 P1_Down             # SAVE CAR1: YES
+5200-5205 P1_A                # saved as CAR 1 (LAST MODIFIED 2026 12 15)
+5600-5603 P1_Down             # CAR 2
+5640-5643 P1_Down
+5680-5683 P1_Down
+5720-5723 P1_Down             # EXIT
+5800-5805 P1_A
+6100-6102 P1_Up               # main menu (6009): back up to CHAMPIONSHIP
+6125-6127 P1_Up
+6150-6152 P1_Up
+6250-6255 P1_Start            # CHAMPIONSHIP
+6640-6643 P1_Right            # SELECT CAR (step 5 from 6596) opens on index 2 (0x06006228; Left raises it): two
+6770-6773 P1_Right            # to the right, index 0, car code 0 (the set-up's; a press 80 frames on is lost)
+6900-6905 P1_Start
+7000-7003 P1_Up               # USE A SET UP CAR? (step 7): yes
+7050-7055 P1_Start
+7150-7155 P1_Start            # the set-ups (step 8): CAR 1
+8213-10055 P1_B
+8222-8226 P1_Right
+8396 P1_Right
+8398 P1_Right
+8400 P1_Right
+8402 P1_Right
+8404 P1_Right
+8406 P1_Right
+8426 P1_Right
+8432-8440 P1_Right
+8442-8453 P1_Right
+8460 P1_Right
+8464 P1_Right
+8474-8475 P1_Right
+8477-8482 P1_Right
+8484-8607 P1_Right
+8609 P1_Right
+8611 P1_Right
+8616 P1_Left
+8618-8643 P1_Left
+8648-8649 P1_Left
+8654-8657 P1_Left
+8664-8680 P1_Right
+8686-8696 P1_Left
+8701 P1_Left
+8707 P1_Left
+8713 P1_Left
+8719 P1_Left
+8726-8730 P1_Right
+8732-8736 P1_Right
+8738-8746 P1_Right
+8748-8749 P1_Right
+8753 P1_Right
+8757-8761 P1_Right
+8762-8763 P1_Left
+8764-8772 P1_Right
+8774-8782 P1_Right
+8784-8825 P1_Right
+8827-8832 P1_Right
+8834-8835 P1_Right
+8837 P1_Right
+8841 P1_Right
+8842 P1_Left
+8844-8856 P1_Left
+8858 P1_Left
+8860-8863 P1_Left
+8864-8901 P1_Right
+8905 P1_Right
+8907 P1_Right
+8910 P1_Left
+8912 P1_Left
+8914-8926 P1_Left
+8928-8929 P1_Left
+8933-8934 P1_Right
+8936 P1_Right
+8938-8963 P1_Right
+8966-8996 P1_Left
+8999 P1_Left
+9000-9055 P1_Right
+9057 P1_Right
+9059 P1_Right
+9064 P1_Left
+9066 P1_Left
+9068-9070 P1_Left
+9072-9094 P1_Left
+9096-9100 P1_Left
+9102-9106 P1_Left
+9108-9112 P1_Left
+9114-9118 P1_Left
+9120-9123 P1_Left
+9126-9127 P1_Left
+9129 P1_Left
+9131 P1_Right
+9133 P1_Left
+9136-9140 P1_Right
+9142 P1_Right
+9144-9145 P1_Right
+9151 P1_Right
+9153 P1_Left
+9155-9160 P1_Left
+9162-9213 P1_Left
+9215-9221 P1_Left
+9223 P1_Left
+9225 P1_Left
+9228 P1_Right
+9230 P1_Right
+9232-9248 P1_Right
+9256 P1_Left
+9258 P1_Left
+9260 P1_Left
+9262-9266 P1_Left
+9268 P1_Left
+9270-9271 P1_Left
+9288-9290 P1_Right
+9292-9296 P1_Right
+9298-9302 P1_Right
+9322-9342 P1_Left
+9344-9345 P1_Left
+9347 P1_Left
+9356 P1_Right
+9358-9385 P1_Right
+9389 P1_Left
+9392 P1_Left
+9396 P1_Left
+9398-9400 P1_Left
+9402 P1_Left
+9404-9406 P1_Left
+9408 P1_Left
+9410 P1_Right
+9413 P1_Right
+9415 P1_Left
+9416-9487 P1_Right
+9489-9494 P1_Right
+9496 P1_Left
+9499 P1_Right
+9501 P1_Right
+9503-9506 P1_Left
+9508 P1_Left
+9510-9513 P1_Left
+9515 P1_Right
+9517-9518 P1_Right
+9520-9524 P1_Right
+9528-9565 P1_Right
+9567-9576 P1_Right
+9580 P1_Left
+9584 P1_Left
+9586-9588 P1_Left
+9590 P1_Left
+9592-9596 P1_Left
+9598 P1_Left
+9600 P1_Left
+9605 P1_Right
+9610-9645 P1_Right
+9652-9672 P1_Left
+9674-9675 P1_Left
+9680 P1_Right
+9682-9717 P1_Right
+9719-9720 P1_Right
+9729-9732 P1_Left
+9734-9744 P1_Left
+9750-9849 P1_Right
+9851 P1_Right
+9853 P1_Right
+9856 P1_Left
+9858 P1_Left
+9860-9879 P1_Left
+9886 P1_Right
+9888-9907 P1_Right
+9914 P1_Left
+9916-9935 P1_Left
+9944 P1_Right
+9946-9969 P1_Right
+9976 P1_Left
+9978-9998 P1_Left
+10006 P1_Right
+10008-10033 P1_Right
+10040 P1_Left
+10042-10055 P1_Left

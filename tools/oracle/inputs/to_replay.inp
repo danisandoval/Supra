@@ -1,0 +1,11 @@
+# to_race.inp to the Championship RESULTS (no input in the races: the player retires, Round 1 ends the
+# Championship), then REPLAY YES (the cursor's default) instead of NO. Shares to_race.inp's checkpoints below 13600.
+1300-1305 P1_A                # CORRECT? YES
+1700-1705 P1_Start            # longitude: the default
+2200-2205 P1_Start            # nationality: USA
+2500-2505 P1_A                # ARE YOU SURE? YES
+3100-3105 P1_Start            # title: PRESS START
+3400-3405 P1_Start            # main menu: CHAMPIONSHIP
+3900-3905 P1_Start            # SELECT CAR: the first (Opel Calibra V6)
+4050-4055 P1_Start            # TRANSMISSION: AT
+13650-13655 P1_Start          # Championship RESULTS (scene 1 step 7, from 13070): REPLAY YES

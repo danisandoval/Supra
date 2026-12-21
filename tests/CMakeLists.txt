@@ -1,0 +1,35 @@
+# Each test is one exe. Labels: a tier (quick | data) plus the areas it covers (cd, ...).
+# scripts/select_tests.py maps changed paths to these labels. Data tests read the owner's disc from local/ and
+# report SKIP (77) without it.
+function(spe_test name labels)
+  add_executable(${name} ${name}.cpp)
+  spe_target(${name})
+  target_link_libraries(${name} PRIVATE spe_cd)
+  target_compile_definitions(${name} PRIVATE SPE_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+  add_test(NAME ${name} COMMAND ${name})
+  set_tests_properties(${name} PROPERTIES LABELS "${labels}" SKIP_RETURN_CODE 77 TIMEOUT 120)
+endfunction()
+
+spe_test(test_sha1 "quick;cd")
+spe_test(test_iso9660 "quick;cd")
+# Any Saturn disc in local/: an IP.BIN, a root directory, and the boot load (src/sat/bios.h).
+spe_test(test_disc_data "data;cd;sat")
+target_link_libraries(test_disc_data PRIVATE spe_sat)
+spe_test(test_sat "quick;sat")
+target_link_libraries(test_sat PRIVATE spe_game)
+spe_test(test_rate "quick;sat")
+target_link_libraries(test_rate PRIVATE spe_game)
+spe_test(test_gfx "quick;gfx")
+target_link_libraries(test_gfx PRIVATE spe_gfx)
+spe_test(test_snd "quick;snd")
+target_link_libraries(test_snd PRIVATE spe_snd)
+spe_test(test_output "quick;gfx")
+target_link_libraries(test_output PRIVATE spe_gfx)
+spe_test(test_host "quick;host")
+target_link_libraries(test_host PRIVATE spe_host)
+spe_test(test_update "quick;host")  # the update check and the updater's swap (Stratos D0008); no network
+target_link_libraries(test_update PRIVATE spe_host)
+spe_test(test_input "quick;app")
+target_sources(test_input PRIVATE ${CMAKE_SOURCE_DIR}/src/app/input_script.cpp)
+spe_test(test_menu "quick;app")  # the settings menu: the rows drawable in the game's font, the font read from the disc (D0006)
+target_link_libraries(test_menu PRIVATE spe_app_host)

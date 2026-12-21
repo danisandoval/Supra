@@ -1,0 +1,9 @@
+# The Championship's GAME OVER (scene 1 step 9, GAMEOVER.BIN at 0x06084000) after the results screen's REPLAY NO, on
+# top of race.tsv. Gate over60: compare.py --event 00000001/00000009/432b6ef6/ffec0000/00000004+60 --port-lag=-23
+# (oracle run race7). The lag is 22 frames of the oracle's longer disc wait in step 9's state 0 (0x0601B0F0 waits on
+# 0x06025610(0x31); the port's read ends at once: B0006), so the fly-through's position 0x06087D28 starts together,
+# plus one frame for the oracle's mid-pass dump (B0003): at that point the VDP1 lists are equal (49 commands), and
+# the two words below are one pass ahead in the oracle.
+# start	end (exclusive)	reason
+0606e000	0607183a	the BIOS's backup library code, which BUP_Init (step 8, BIOS slot 0x06000358) copies into the game's library buffer 0x0606E000: the port's library is native (lib_bup.cpp, rule 7) and holds only its table at +0x100; TITLEUSA's reload overwrites the area
+060d90c0	060d90c4	M2E's per-pass result word (0x060D60E8 via 0x060D0270): one pass ahead in the oracle's mid-pass dump (B0003)

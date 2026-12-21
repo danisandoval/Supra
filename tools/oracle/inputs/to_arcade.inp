@@ -1,0 +1,13 @@
+# The ARCADE SIDE's Championship. The title (screen 0x04, oracle 2967-3610) starts on the SATURN SIDE picture (the
+# side byte 0x06004E5B is 1 from boot, so every other script plays the Saturn side); a direction key blends to the
+# other picture and flips the byte to 0, ARCADE SIDE (0x06064F50, the keys 0x060752C8 / 0x060752C6 = Left / Right).
+# Then to_race.inp's presses: Start, the main menu on CHAMPIONSHIP, the car select on its first car, AT, the race.
+1300-1305 P1_A                # CORRECT? YES
+1700-1705 P1_Start            # longitude: the default
+2200-2205 P1_Start            # nationality: USA
+2500-2505 P1_A                # ARE YOU SURE? YES
+3040-3043 P1_Right            # title: to the ARCADE SIDE picture
+3100-3105 P1_Start            # title: PRESS START
+3400-3405 P1_Start            # main menu: CHAMPIONSHIP
+3900-3905 P1_Start            # SELECT CAR: the first
+4050-4055 P1_Start            # TRANSMISSION: AT

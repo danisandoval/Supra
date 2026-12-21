@@ -1,0 +1,16 @@
+# The car select's masks (compare.py --masks; gate carsel30, scene 1 step 1 + 30, --port-lag 2), on top of menu.tsv's.
+# start	end (exclusive)	reason
+06041878	0604187c	the SCL queue's "ran this field" flag (0x0603AAD2 sets it at vblank-out, 0x0603AC04 clears it): the dump's phase in the field
+060425d4	060425d8	the main loop's pass counter: the oracle loads the car select's data for most of these 30 frames and runs fewer passes (B0005; the gate pokes the oracle's value at the step's entry, it only seeds 0x0600620C / 0x06006230)
+0604263c	06042644	the two flags the sprite-draw-end step 0x0601FDAC sets: the dump's phase against VDP1's draw end (B0007)
+06042636	06042638	the field counter: behind by the load time since power-on (B0005)
+06047238	06047244	SH-2 stack leftovers under the live frames (the port's call history differs: its locals are native)
+06047260	06047262	CHCTLA's shadow (0x060397B2): the bitmap-size bits come from an uninitialised stack byte (no effect, the screens are not bitmaps)
+06047e80	06047f00	SH-2 stack leftovers under the live frames, as above
+# M2E_STCF's VDP1 state, as in title2.tsv (B0003); its result is compared as the VDP1 list (--vdp1-lag 2).
+060d6124	060d6128	the VDP1 start state (0x060D6124 pending start, 0x060D6125 drawing: cleared at sprite-draw-end)
+060d9180	060d91e4	the VDP1 list state: buffer half, next command slot 0x060D91A0, colour base, near plane, clip words
+# Region brain (SRPBRAIN's addresses) holds SRCSCARU's work at the car select; its screen started earlier in the port (B0006):
+06077884	06077888	SRCSCARU's auto-repeat count (0x1606EE06, mod 7 a pass): counts from the screen's first pass (B0006)
+060778b0	060778b4	SRCSCARU's blink counter (+2 a pass): counts from the screen's first pass (B0006)
+06077930	06079f5c	the car picture's wipe buffer (0x16070D60, a dithered edge of 0xFFFF cells moving 6 a field; counter 0x06079FB0 port 0x60, oracle 0x2A at carsel30): the port's wipe is 9 steps ahead (B0006)

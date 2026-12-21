@@ -1,0 +1,8 @@
+# The arcade side's won Championship (gates dwa_champ700 and after), on top of dwin.tsv. The arcade result list's
+# countdown 0x06006544 (0x0602DD60 / 0x0602E0AE: four 0x1E cycles, then 0x78 counted down a pass at a time) starts one
+# pass earlier in the port against the scene step (+80 fields from fff16368/4 against the oracle's +82: the pass phase
+# of B0003 / B0008), and the list ends on the same field in both (+342, no press), so the port's countdown makes one
+# more tick (0x35 against 0x36; watch runs dw_arcw against the port). Nothing reads the leftover value before the next
+# list sets it again.
+06006544	06006548	the arcade result list's countdown, left one tick lower
+06006fd8	06006fdc	the same value 0xA94 above, a block copy made after the ending (gates res2600 / menu30)

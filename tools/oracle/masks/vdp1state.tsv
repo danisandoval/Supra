@@ -1,0 +1,6 @@
+# The VDP1 start and list state words (compare.py --masks), for the title and attract gates (title, attract301/529/1601).
+# The oracle's dump falls inside the master's pass (debt B0003): M2E's VDP1 bookkeeping is mid-draw there, the port's
+# is at the pass's end. The list itself is compared where the gate has --vdp1-lag (the attract gates: equal).
+# start	end (exclusive)	reason
+060d6124	060d6128	the VDP1 start state (0x060D6124 pending start, 0x060D6125 drawing: cleared at sprite-draw-end) (B0003)
+060d9180	060d91e4	the VDP1 list state: buffer half, next command slot 0x060D91A0, colour base, near plane, clip words (B0003)

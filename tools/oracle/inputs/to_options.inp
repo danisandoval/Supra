@@ -1,0 +1,30 @@
+# From power-on to OPTIONS: to_race.inp's first-run answers and title, the main menu (screen 0x08, oracle 3232) moved
+# up 1 item (it wraps to the last), Start; then each setting changed once (HARD, 3 laps, boost, damage and time
+# compare on), KEY CONFIG and SOUND entered, changed and left, and EXIT (oracle run opt3).
+1300-1305 P1_A                # CORRECT? YES
+1700-1705 P1_Start            # longitude: the default
+2200-2205 P1_Start            # nationality: USA
+2500-2505 P1_A                # ARE YOU SURE? YES
+3100-3105 P1_Start            # title: PRESS START
+3340-3342 P1_Up               # main menu: the last item
+3480-3485 P1_Start            # main menu: OPTIONS
+3700-3703 P1_Right            # DIFFICULTY
+3800-3803 P1_Down
+3850-3853 P1_Right            # LAPS
+3950-3953 P1_Down
+4000-4003 P1_Right            # BOOST
+4100-4103 P1_Down
+4150-4153 P1_Right            # DAMAGE
+4250-4253 P1_Down
+4300-4303 P1_Right            # TIME COMPARE
+4400-4403 P1_Down
+4450-4455 P1_A                # KEY CONFIG (screens 0x0C, 0x0D)
+4600-4603 P1_Right            # 1P: TYPE B
+4800-4805 P1_B                # back (0x0E, OPTIONS again)
+5000-5003 P1_Down
+5050-5055 P1_A                # SOUND (0x19, 0x1A)
+5200-5203 P1_Down             # BGM VOLUME
+5250-5253 P1_Left             # 4
+5400-5405 P1_B                # back (0x1B, OPTIONS again)
+5600-5603 P1_Down
+5650-5655 P1_A                # EXIT (0x0B, the main menu)

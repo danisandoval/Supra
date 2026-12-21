@@ -1,0 +1,12 @@
+# The driven Championship's masks (drive.inp, the autopilot's recording; D0004), on top of race.tsv and round1.tsv
+# (whose camera-spring row 0x06042680 is the same mid-pass class). Gates dheat*, dr1*: the oracle's dump falls in the
+# middle of a 30 Hz pass (B0003): words the pass sets at its start are one pass ahead of the cars there.
+# start	end (exclusive)	reason
+060418b4	060418b8	the last argument 0x06018B2C stores (its scratch for the 64-bit sum of squares): set early in the pass, one pass ahead in the oracle's mid-pass dump (B0003)
+06006778	0600677c	the scene's "few cars drawn" flag: 0x0601B218 sets it to 1 when each pass enters scene 1 and the car loop 0x0601B524 clears it when more than two cars are drawn; the oracle's dump on its pass counter's change frame (compare.py --pass) falls between the two (B0003)
+06042658	0604265c	player 1's finish spin angle (0x060230F4 adds 0x28F each pass after the finish, early in the pass): equal pass by pass (oracle run r1fin against the port: 0x28F at pass counter 0x7BB on both sides), one pass ahead of the cars in the oracle's dump on its counter's change frame (B0003; gate dr1end)
+06006610	06006618	the pad words the main loop's pad read 0x060219CC writes at the start of each pass (held 0x06006610 / 0x06006612, newly pressed 0x06006614): one pass ahead in the oracle's mid-pass dump (B0003; gate dr2go300: equal to the port's next pass)
+060425e4	060425f4	player 1's pad record flag words (+0xC..+0x18; 0x06020DDA, 0x06020D52, 0x06020D84 set them from the d-pad and buttons at the start of each pass): one pass ahead in the oracle's dump (B0003; gate dr2go300: equal to the port's next pass)
+0604279c	060427a4	the near trackside objects' key list (0x0604279C, count 0x06042794), rebuilt early in each pass (code_06026.cpp): one pass ahead in the oracle's dump (B0003; gate dr2end: equal to the port's next pass)
+060425d8	060425dc	player 1's pad record (0x06020DDA / 0x06020C3C / 0x06020CB8: steering, throttle and brake ramps): read at the start of each pass (oracle run padwatch: it changes with the pass counter 0x060425D4, every 2 frames), one pass ahead in the oracle's mid-pass dump (B0003)
+0600766c	06007670	the vblank-out counter 0x06006BD8 (masked: B0005) as copied with the 0xA94-byte block 0x06006200 -> 0x06006C94 by 0x0601C678 at Round 3 (0x060066AC == 2; port run --watch-write 0600766f: one write, field 15384): the oracle copies 0x2DA, the port 0x29B, the load-time difference (B0005)

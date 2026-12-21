@@ -1,0 +1,210 @@
+# EXHIBITION won with --debug-win (D0007), the X car then unlocked. The unlock bytes 0x06004E14..17 poked to 00 01 00 01 at
+# the first-run ARE YOU SURE (the Saturn side's Championship won: EXHIBITION RACE on the menu, no X car). EXHIBITION,
+# the Opel Calibra V6, AT; Boomtown circuit, the autopilot's presses (oracle run uexh1, sign=-1,look=8,kd=3,dead=0.05)
+# to the end of lap 1, where -DebugWin / --debug-win 1 ends the race first: 0x0601E73C sets 0x06004E17 = 2 (oracle 7896)
+# and shows CONGRATULATIONS! NOW YOU GET SEGA RACING PROTO!; then NAME ENTRY (timed out), the results, REPLAY NO (the
+# save, step 8), GAME OVER, the main menu, EXHIBITION again with X at the car select (the X car) and its race, no input.
+# Alignment run uexh3 (this script with no autopilot).
+1300-1305 P1_A                # CORRECT? YES
+1700-1705 P1_Start            # longitude: the default
+2200-2205 P1_Start            # nationality: USA
+2500-2505 P1_A                # ARE YOU SURE? YES
+3100-3105 P1_Start            # title: PRESS START
+3400-3401 P1_Down             # main menu: EXHIBITION RACE
+3500-3505 P1_Start
+3900-3905 P1_Start            # SELECT CAR: the first (Opel Calibra V6)
+4050-4055 P1_Start            # TRANSMISSION: AT
+5310-5652 P1_B
+5312-5322 P1_Right
+5328-5330 P1_Right
+5336 P1_Right
+5369 P1_Left
+5371-5377 P1_Left
+5385 P1_Left
+5388 P1_Left
+5390-5392 P1_Left
+5394 P1_Left
+5486-5490 P1_Left
+5493-5525 P1_Left
+5527-5531 P1_Left
+5533-5537 P1_Left
+5540-5544 P1_Left
+5548-5552 P1_Left
+5555-5559 P1_Left
+5562-5566 P1_Left
+5568-5572 P1_Left
+5575-5579 P1_Left
+5582-5663 P1_Left
+5654-5656 P1_B
+5659-7711 P1_B
+5664-5672 P1_Right
+5673 P1_Left
+5675-5687 P1_Left
+5692 P1_Right
+5693-5698 P1_Left
+5699-5703 P1_Right
+5709-5743 P1_Right
+5746-5750 P1_Right
+5752-5755 P1_Right
+5758 P1_Left
+5761 P1_Right
+5764-5787 P1_Left
+5801 P1_Left
+5803-5804 P1_Left
+5808-5812 P1_Left
+5816-5820 P1_Left
+5822-5826 P1_Left
+5831-5862 P1_Left
+5864-5910 P1_Left
+5913-5956 P1_Right
+5957-5961 P1_Left
+5962-5988 P1_Right
+5993 P1_Left
+5995 P1_Left
+5997 P1_Left
+5999-6003 P1_Left
+6007-6024 P1_Left
+6029-6030 P1_Left
+6032 P1_Left
+6035-6037 P1_Right
+6043-6045 P1_Right
+6051-6052 P1_Right
+6053-6057 P1_Left
+6058-6060 P1_Right
+6061-6065 P1_Left
+6069-6073 P1_Left
+6075 P1_Right
+6077-6150 P1_Left
+6152 P1_Left
+6155 P1_Right
+6157-6160 P1_Left
+6163-6166 P1_Right
+6168 P1_Left
+6170 P1_Left
+6172-6176 P1_Right
+6178 P1_Left
+6180 P1_Left
+6182-6186 P1_Right
+6187-6191 P1_Left
+6195-6284 P1_Left
+6286 P1_Left
+6288 P1_Left
+6290 P1_Left
+6359 P1_Left
+6427-6431 P1_Right
+6433-6437 P1_Right
+6439-6502 P1_Right
+6503 P1_Left
+6505 P1_Left
+6507-6511 P1_Right
+6513 P1_Left
+6517 P1_Right
+6520-6551 P1_Left
+6553-6567 P1_Right
+6572-6577 P1_Right
+6581 P1_Left
+6584 P1_Right
+6588-6600 P1_Left
+6613-6617 P1_Right
+6621-6625 P1_Right
+6627-6631 P1_Right
+6635-6639 P1_Right
+6643-6647 P1_Right
+6649-6653 P1_Right
+6657-6658 P1_Right
+6660 P1_Right
+6663-6667 P1_Right
+6671-6675 P1_Right
+6677-6681 P1_Right
+6683-6788 P1_Right
+6789-6856 P1_Left
+6858 P1_Left
+6860 P1_Left
+6862-6868 P1_Left
+6869 P1_Right
+6871 P1_Right
+6873-6874 P1_Left
+6876 P1_Left
+6878-6884 P1_Right
+6885-6889 P1_Left
+6891 P1_Right
+6893 P1_Right
+6895-6900 P1_Left
+6903-6942 P1_Left
+6944-6951 P1_Left
+6954-6956 P1_Left
+6958 P1_Left
+6961 P1_Right
+6963 P1_Right
+6967 P1_Right
+6969-6972 P1_Right
+6975 P1_Right
+6977-6980 P1_Right
+6989-6993 P1_Left
+6997-7001 P1_Left
+7003 P1_Left
+7005-7009 P1_Left
+7013-7016 P1_Left
+7099-7101 P1_Left
+7103-7107 P1_Left
+7109-7112 P1_Left
+7121-7124 P1_Left
+7127-7128 P1_Left
+7130 P1_Left
+7133-7137 P1_Left
+7139-7143 P1_Left
+7145-7161 P1_Left
+7163-7167 P1_Left
+7169 P1_Right
+7171-7175 P1_Left
+7177-7236 P1_Left
+7238-7243 P1_Left
+7245 P1_Right
+7247-7251 P1_Left
+7253-7255 P1_Right
+7257-7290 P1_Left
+7293 P1_Right
+7295 P1_Right
+7297-7301 P1_Left
+7303-7306 P1_Right
+7308 P1_Left
+7310 P1_Left
+7312-7316 P1_Right
+7318 P1_Left
+7320-7321 P1_Left
+7322-7326 P1_Right
+7327-7362 P1_Left
+7364 P1_Left
+7366-7368 P1_Left
+7370 P1_Left
+7372-7373 P1_Right
+7375-7376 P1_Right
+7379 P1_Right
+7381-7384 P1_Right
+7390-7394 P1_Right
+7400-7401 P1_Right
+7437-7441 P1_Right
+7445-7522 P1_Right
+7524 P1_Right
+7526 P1_Right
+7531 P1_Left
+7533 P1_Left
+7535-7555 P1_Left
+7565-7588 P1_Right
+7599 P1_Left
+7601 P1_Left
+7603-7621 P1_Left
+7635 P1_Right
+7637-7657 P1_Right
+7669 P1_Left
+7671-7696 P1_Left
+7705 P1_Right
+7707-7711 P1_Right
+8400-8405 P1_Start            # CONGRATULATIONS! NOW YOU GET SEGA RACING PROTO!
+11300-11305 P1_Right          # EXHIBITION RESULTS: REPLAY YES -> NO
+11360-11365 P1_Start          # REPLAY NO
+12300-12301 P1_Down           # main menu: EXHIBITION RACE
+12400-12405 P1_Start
+12800-12802 P1_X              # SELECT CAR: the X car, now unlocked
+12900-12905 P1_Start
+13050-13055 P1_Start          # TRANSMISSION: AT

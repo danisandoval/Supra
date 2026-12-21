@@ -1,0 +1,12 @@
+# The Championships won with --debug-win (gates dws_* / dwa_*, D0007), on top of each gate's mode masks.
+# start	end (exclusive)	reason
+# The CDC library's own work RAM. The EXTRA ROUND's sector-buffer transfers (0x060201D0 / 0x060202F0) are the first CD
+# block commands the game issues through the library's command path (0x06011390). The oracle's library keeps its
+# command and status records, the HIRQ shadow and the transfer record (data port 0x25818000) here; the port's
+# stand-ins (src/game/lib_cdc.cpp, D0002) answer the commands without them, and the game reads none of it back.
+06014abc	06014ac8	CDC library: the disc-change check's work beside its hook 0x06014AD8
+0601639c	060163a0	CDC library: a command flag
+06016720	06016c30	CDC library: command, status and transfer records
+060179b0	060179c8	CDC library: the HIRQ flags seen (0x060179B0, f_0600C45E) and the records' pointers
+06017a60	06017ad4	CDC library: the last command's registers
+06017bfc	06017c18	CDC library: the transfer record (the data port, the destination)

@@ -1,0 +1,7 @@
+# Your disc image, extracted game data and build output: never committed.
+/local/
+/build/
+/out/
+/Testing/
+__pycache__/
+*.pyc

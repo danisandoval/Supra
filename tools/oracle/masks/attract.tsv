@@ -1,0 +1,10 @@
+# The attract race gates' own masks (compare.py --masks; added to ram_masks.tsv for these gates only): attract set-up
+# 0x0606D2B4 + 301 and + 1601. Every other byte of work RAM-H's game, main, title and M2E regions is compared.
+# start	end (exclusive)	reason
+06040c48	06040c4c	the map marker's pass counter: the oracle skips a step whenever its VDP1 draw ends late (B0004)
+060427b4	060427d8	the marker's heading words and the marker-pending flag 0x060427D4 (B0004)
+060472b8	060472c0	the marker heading's copy in the VDP2 register shadow (B0004)
+0604723c	06047244	the VDP2 register shadow's read-back words (TVSTAT, H and V counters): hardware timing, not modelled
+060425d4	060425d8	the main loop's pass counter since boot: the oracle's loads take time, the port's are instant (B0005)
+06042634	06042638	the vblank-out counter since its last clear: likewise (B0005)
+06006bd8	06006bdc	the other vblank-out counter (0x0601FD6C): likewise (B0005)

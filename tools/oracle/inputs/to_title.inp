@@ -1,0 +1,8 @@
+# From power-on (no cartridge, clock 2026-12-15, empty save) to the title screen.
+# The game's first-run screens: the internal-clock check (from about frame 1200, YES highlighted; the port skips it,
+# owner 2026-12-15), "Select longitude you live in" (from about frame 1500) and "Select your nationality" (from about
+# frame 1900, USA); the defaults are kept.
+1300-1305 P1_A                # CORRECT? YES
+1700-1705 P1_Start            # longitude: the default
+2200-2205 P1_Start            # nationality: USA
+2500-2505 P1_A                # ARE YOU SURE? YES

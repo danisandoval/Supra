@@ -1,0 +1,32 @@
+# From power-on to CAR SET UP: to_race.inp's first-run answers and title, the main menu (screen 0x08, oracle 3232)
+# moved down 3 items, Start; then NEW CAR (exploratory).
+1300-1305 P1_A                # CORRECT? YES
+1700-1705 P1_Start            # longitude: the default
+2200-2205 P1_Start            # nationality: USA
+2500-2505 P1_A                # ARE YOU SURE? YES
+3100-3105 P1_Start            # title: PRESS START
+3340-3342 P1_Down             # main menu: next item
+3365-3367 P1_Down             # main menu: next item
+3390-3392 P1_Down             # main menu: next item
+3480-3485 P1_Start            # main menu: CAR SET UP
+3700-3705 P1_A                # NEW CAR
+3900-3905 P1_A                # CAR 1
+4100-4105 P1_A                # the car (AlfaRomeo 155V6Ti, AT): the slider editor from about 4250
+4400-4403 P1_Right            # FINAL GEAR RATIO
+4440-4443 P1_Right
+4480-4483 P1_Right
+4560-4563 P1_Down             # HANDLING
+4600-4603 P1_Left
+4640-4643 P1_Left
+4720-4723 P1_Down             # TIRES
+4800-4803 P1_Down             # F.SUSPENSION
+4880-4883 P1_Down             # R.SUSPENSION
+4960-4963 P1_Down             # BRAKE
+4980-4983 P1_Right
+5040-5043 P1_Down             # SAVE CAR1: YES
+5200-5205 P1_A                # saved as CAR 1 (LAST MODIFIED 2026 12 15)
+5600-5603 P1_Down             # CAR 2
+5640-5643 P1_Down
+5680-5683 P1_Down
+5720-5723 P1_Down             # EXIT
+5800-5805 P1_A

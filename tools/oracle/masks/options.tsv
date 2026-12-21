@@ -1,0 +1,10 @@
+# The masks of OPTIONS, RECORDS and CAR SET UP (to_options.inp, to_records.inp, to_setup.inp; gates opt*, rec*,
+# setup*), on top of menu.tsv's and vs.tsv's (TITLEUSA's leftovers from the first-run and title screens, which no
+# overlay overwrites in these modes).
+# start	end (exclusive)	reason
+0604186c	06041874	the field-phase flags beside the SCL queue: the dump's field within the pass (as race.tsv)
+06047e70	06047f00	SH-2 stack leftovers under the live frames (as race.tsv: the port's call history differs, its locals are native)
+06075700	06075720	KEY CONFIG's colour ramp (RGB555 words fading to 0x7FFF): it counts from the screen's first pass, earlier in the port's instant load, and stays as the screen left it (B0006)
+060757d0	060757d4	the records table's last drawn time (0x0606C294 keeps each row's): the oracle's dump falls inside the drawer's 9-row loop, after row 2, the port's after the loop (B0003)
+06076660	06076664	CAR SET UP's step counter (0x060712D4 / 0x0607133A, +1 a pass, reset as each of its pages starts): counts from a page's first pass, earlier after the port's instant loads of the car pictures (B0006)
+060766c0	060766c2	SOUND's bouncing palette fade (0x06073036: step 0x060766C0, level 0x060766C1, a step a pass): a pass apart from the instant load, kept as the screen left it (B0006)

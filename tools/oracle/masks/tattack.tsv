@@ -1,0 +1,9 @@
+# TIME ATTACK's masks (tattack.inp, the autopilot's recording; D0004), on top of race.tsv, round1.tsv and drive.tsv.
+# TIME ATTACK's car select is SRCSCAVU's (tag 3, 0x360724CC run by 0x0601ACC0 each pass); its state stays in RAM
+# through the race. The port's car select runs one step ahead of the oracle's from its instant load (B0006, as
+# carsel.tsv's SRCSCARU words); the words below are left as the car select ended (port run --watch-write: last
+# written at the car select's end, field 1835), so they differ at every later gate.
+# start	end (exclusive)	reason
+06074000	0607400c	SRCSCAVU's car select step counters (0x360724CC's handlers): one step ahead from the instant load (B0006)
+06074048	0607404c	SRCSCAVU's pass counter (+2 a pass while the car select runs, 0x360724CC): counts from the screen's first pass (B0006)
+06076b50	06076b90	SRCSCAVU's colour ramp (RGB555 words fading to 0x7FFF, 0x36072958): one step ahead from the instant load (B0006)

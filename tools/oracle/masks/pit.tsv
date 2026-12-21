@@ -1,0 +1,12 @@
+# The pit stop (gates pit1800 / pit2100), on top of race.tsv, round1.tsv and drive.tsv. The pit scene's passes take 3
+# oracle frames each (B0008: the crew, the pit wall and the close camera), so a pass starts in the frame its counter
+# steps and the oracle's dump there is mid-pass: what the pass sets first (the pit task 0x06032034's camera and the
+# player car's pit position) is one pass ahead of the port's, the cars' records are not (watch runs pitw against the
+# port, keyed by 0x060425D4: the camera words are equal pass by pass). The scene's state changes come on the same passes
+# (78, 220 and 13 passes from 0x44B; oracle 2.75 frames a pass, the port 2 fields).
+060417e8	060417ec	the pit camera's distance step (set with the camera block)
+06042d84	06042d90	the pit task's spare words (set with the camera block)
+060460ec	060461a8	the pit scene's camera block and the crew's pose (0x06032034, early in the pass)
+060464dc	06046500	the player's drive slot: its pit position (0x060464E8 is also cleared by the draw later in the pass)
+060d0210	060d0260	the M2E current matrices built from the pit camera
+060d93b0	060d93d8	the M2E matrix scratch (written many times a pass by 0x060D6B70; the value at a frame's end is where the pass is)

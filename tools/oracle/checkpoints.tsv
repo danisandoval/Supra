@@ -1,0 +1,16 @@
+# Oracle savestate checkpoints (tools/oracle/states.py): runs of this input script start from the latest valid one
+# below the frame they need. name, input script, frame, scene words (the scene log kept with the state; a run with
+# other words uses the state for RAM only).
+# name	input	frame	scene
+carsel	tools/oracle/inputs/to_race.inp	3540	06006200:4,06006204:4,06075804:4,060630bc:4,0600677c:4
+heat	tools/oracle/inputs/to_race.inp	4800	06006200:4,06006204:4,06075804:4,060630bc:4,0600677c:4
+round1	tools/oracle/inputs/to_race.inp	9600	06006200:4,06006204:4,06075804:4,060630bc:4,0600677c:4
+# The driven Championship (drive.inp; the heat's checkpoint above serves it too: the same presses before 4800).
+dround1	tools/oracle/inputs/drive.inp	8800	06006200:4,06006204:4,06075804:4,060630bc:4,0600677c:4
+dround2	tools/oracle/inputs/drive.inp	13900	06006200:4,06006204:4,06075804:4,060630bc:4,0600677c:4
+dround3	tools/oracle/inputs/drive.inp	19400	06006200:4,06006204:4,06075804:4,060630bc:4,0600677c:4
+dchamp	tools/oracle/inputs/drive.inp	25500	06006200:4,06006204:4,06075804:4,060630bc:4,0600677c:4
+# TIME ATTACK (to_tattack.inp; its presses after 4620 are the autopilot's, D0004).
+tattack	tools/oracle/inputs/tattack.inp	4620	06006200:4,06006204:4,06075804:4,060630bc:4,0600677c:4
+# VS RACE (to_vs.inp; both players take the defaults, nobody drives).
+vs	tools/oracle/inputs/to_vs.inp	3600	06006200:4,06006204:4,06075804:4,060630bc:4,0600677c:4

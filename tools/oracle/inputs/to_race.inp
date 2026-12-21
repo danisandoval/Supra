@@ -1,0 +1,14 @@
+# From power-on to the first race: to_title.inp's first-run answers, then Start on the title (screen 0x04 of
+# TITLEUSA's screen table 0x060630BC, oracle frames 2967-3610; the attract set-up follows at 3821 without it), the
+# main menu (screen 0x08) on CHAMPIONSHIP, the car select (scene 1 step 1) on its first car, and the race (scene 1
+# step 5) with no input. Play it in the port with `run --input-align local/oracle/<run>/scenes.tsv` (game events).
+1300-1305 P1_A                # CORRECT? YES
+1700-1705 P1_Start            # longitude: the default
+2200-2205 P1_Start            # nationality: USA
+2500-2505 P1_A                # ARE YOU SURE? YES
+3100-3105 P1_Start            # title: PRESS START
+3400-3405 P1_Start            # main menu: CHAMPIONSHIP
+3900-3905 P1_Start            # SELECT CAR: the first (Opel Calibra V6)
+4050-4055 P1_Start            # TRANSMISSION: AT
+13600-13605 P1_Right          # Championship RESULTS (scene 1 step 7, from 13070): REPLAY YES -> NO
+13650-13655 P1_Start          # REPLAY NO

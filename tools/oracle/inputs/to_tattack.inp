@@ -1,0 +1,14 @@
+# From power-on to a TIME ATTACK race: to_race.inp's first-run answers and title, then the main menu (screen 0x08,
+# oracle 3232) on TIME ATTACK (Down) and Start on each following screen's default (exploratory; refined from the
+# oracle's run).
+1300-1305 P1_A                # CORRECT? YES
+1700-1705 P1_Start            # longitude: the default
+2200-2205 P1_Start            # nationality: USA
+2500-2505 P1_A                # ARE YOU SURE? YES
+3100-3105 P1_Start            # title: PRESS START
+3380-3385 P1_Down             # main menu: CHAMPIONSHIP -> TIME ATTACK
+3420-3425 P1_Start            # main menu: TIME ATTACK
+3900-3905 P1_Start            # next screen's default
+4050-4055 P1_Start            # next screen's default
+4300-4305 P1_Start            # next screen's default
+4600-4605 P1_Start            # next screen's default
