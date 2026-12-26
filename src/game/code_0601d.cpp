@@ -1,4 +1,5 @@
 // Ported from the decompiled main program (docs/porting.md): functions at 0x0601D000-0x0601DFFF, in address order.
+#include "game/extras.h"
 #include "game/functions.h"
 #include "game/port.h"
 #include "game/rate.h"
@@ -94,7 +95,7 @@ int f_0601d26c()
     f_06022792(1);
   } else if (step == 1) {
     G<char>(0x0600672a) = 7;
-    while (f_06025610(int(file)) != 1) {
+    while (f_06025610(int(extras::race_music(file))) != 1) {
     }
     G<int>(0x06006658) = step + 1;
     return 0x458;
@@ -108,7 +109,7 @@ int f_0601d26c()
       G<undefined4>(0x06006788) = 10;
     }
     while (m.field < m.round_transition.prepare_at) wait_field();
-    f_06022c56(file);
+    f_06022c56(extras::race_music_start(file));
   } else if (step == 3) {
     f_06024eae();
     if (!rate::full()) return 0;

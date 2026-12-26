@@ -182,6 +182,8 @@ int usage() {
                "                 [--fields N] [--unpaced] [--mute] [--input FILE.inp [--input-offset K |\n"
                "                 --input-align ORACLE/scenes.tsv [--scene ADDR:SIZE,...]] [--input-delay N]]\n"
                "                 [--autodrive [TUNING]] [--debug-win] [--out DIR --shot-at F,... --ram-at F,...]]\n"
+               "                 [--music game|SONG] [--bonus earned|all] [--event off|christmas|valentine|april]\n"
+               "                 [--detail best|game]\n"
                "                 [--settings-shot F [--settings-row N] [--settings-shot-out FILE]]\n"
                "       supra default-settings <file>\n"
                "       supra [--disc <path.chd>] info | ls | sha1 <file|track:N> | extract <file> <out> | boot\n"
@@ -719,7 +721,8 @@ int play(ChdDisc& disc, const Iso9660& iso, const std::vector<std::string>& args
             cli_keys.push_back("fullscreen");
         } else if ((a == "--resolution" || a == "--aspect" || a == "--hud" || a == "--renderer" ||
                     a == "--texture-filter" || a == "--depth" || a == "--display" || a == "--crt-beam" ||
-                    a == "--crt-beam-brightness" || a == "--draw-distance" || a == "--tick" || a == "--shadow") &&
+                    a == "--crt-beam-brightness" || a == "--draw-distance" || a == "--tick" || a == "--shadow" ||
+                    a == "--detail" || a == "--music" || a == "--bonus" || a == "--event") &&
                    has) {
             std::string key = a.substr(2);
             std::replace(key.begin(), key.end(), '-', '_');
@@ -842,6 +845,7 @@ int play(ChdDisc& disc, const Iso9660& iso, const std::vector<std::string>& args
         settings_shot_out, settings_row);
     // The logic rate (game/rate.h): 60 only off the original picture (host::play_tick); a scene takes it as it starts.
     m.rate.tick = std::uint8_t(spe::host::play_tick(settings));
+    spe::app::apply_game_settings(settings);
     // The draw distance (D0008): course blocks past the game's list made on the host, with the modern renderer only.
     spe::game::wide::set_reach(resolution != spe::gfx::kResolutionOriginal && options.modern
                                    ? spe::game::wide::reach_of(settings.draw_distance)
@@ -935,7 +939,7 @@ int play(ChdDisc& disc, const Iso9660& iso, const std::vector<std::string>& args
                     "best detail%s: %llu cars drawn whole (%llu polygons), %llu blocks drawn near (%llu polygons)\n",
                     (unsigned long long)st.wide_cars, (unsigned long long)st.wide_car_polys,
                     (unsigned long long)st.car_checked, (long long)st.car_worst,
-                    spe::game::wide::best_detail() ? "" : " (off: SUPRA_LOD=game)",
+                    spe::game::wide::best_detail() ? "" : " (off)",
                     (unsigned long long)st.upgraded_cars, (unsigned long long)st.upgraded_polys,
                     (unsigned long long)st.upgraded_blocks, (unsigned long long)st.upgraded_block_polys);
         if (spe::game::wide::shadow_hd())

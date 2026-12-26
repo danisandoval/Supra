@@ -1,4 +1,5 @@
 // Ported from the decompiled main program (docs/porting.md): functions at 0x0601E000-0x0601EFFF, in address order.
+#include "game/extras.h"
 #include "game/functions.h"
 #include "game/port.h"
 #include "game/rate.h"
@@ -71,7 +72,7 @@ void f_0601e264()
     G<undefined1>(0x0600672a) = 7;
     int ready;
     do {
-      ready = f_06025610(G<int>(G<int>(0x060066ac) * 4 + G<int>(0x060425bc)));
+      ready = f_06025610(int(extras::race_music(G<uint>(G<int>(0x060066ac) * 4 + G<int>(0x060425bc)))));
     } while (ready != 1);
     G<int>(0x06006658) = G<int>(0x06006658) + 1;
   }
@@ -86,10 +87,10 @@ void f_0601e264()
       G<undefined4>(0x06006788) = 10;
     }
     if (G<char>(0x06004e39) == '\a') {
-      f_06022c56((G<int>(0x06006950) == 1) ? 0x7f : 0x7c);
+      f_06022c56(extras::race_music_start(extras::rally_song() ? 0x7f : 0x7c));
     }
     else {
-      f_06022c56(G<uint>(G<int>(0x0600622c) * 4 + G<int>(0x060425bc)));
+      f_06022c56(extras::race_music_start(G<uint>(G<int>(0x0600622c) * 4 + G<int>(0x060425bc))));
     }
     G<int>(0x06006658) = G<int>(0x06006658) + 1;
   }
@@ -303,7 +304,7 @@ void f_0601ea18()
       f_060254fe(0x22);
       int ready;
       do {
-        ready = f_06025610(G<int>(0x0603d6c8 + G<char>(0x06004e67) * 4));
+        ready = f_06025610(int(extras::race_music(G<uint>(0x0603d6c8 + G<char>(0x06004e67) * 4))));
       } while (ready != 1);
       G<int>(0x0600677c) = 3;
       f_06037bdc(0);
@@ -325,7 +326,7 @@ void f_0601ea18()
       if (G<int>(0x06006590) == 2) {
         G<int>(0x0600677c) = 0;
         f_06022a84();
-        f_060254fe(G<int>(0x0603d6c8 + G<char>(0x06004e67) * 4));
+        f_060254fe(int(extras::race_music_start(G<uint>(0x0603d6c8 + G<char>(0x06004e67) * 4))));
         G<Ptr<undefined>>(0x06006150) = Ptr<code>(0x0601eb60);
       }
     }

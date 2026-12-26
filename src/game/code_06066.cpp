@@ -1,5 +1,6 @@
 // Ported from TITLEUSA.BIN (the front end, overlay at 0x06063000, loaded by 1.BIN's 0x06021BEC): functions at
 // 0x06066000-0x06066FFF, in address order.
+#include "game/extras.h"
 #include "game/functions.h"
 #include "game/port.h"
 
@@ -156,9 +157,9 @@ void f_060665c4()
   G<uchar>(0x060752fc) = 1;
   G<uchar>(0x060752fd) = 1;
   G<uchar>(0x060752ff) = 0;
-  G<bool>(0x06063141) = 0 < G<char>(0x06004e16);
-  G<bool>(0x0606313f) = 1 < G<char>(0x06004e16);
-  G<bool>(0x06075300) = 0 < G<char>(0x06004e17);
+  G<bool>(0x06063141) = 0 < extras::unlock_arcade();
+  G<bool>(0x0606313f) = 1 < extras::unlock_arcade();
+  G<bool>(0x06075300) = 0 < extras::unlock_saturn();
   G<bool>(0x06063144) = G<bool>(0x06075300);
   G<bool>(0x06063165) = G<bool>(0x06075300);
   G<bool>(0x0606317b) = 0 < G<int>(0x06004e74);
@@ -175,7 +176,7 @@ void f_060665c4()
     G<uchar>(0x060752f5) = 0;
   }
   G<bool>(0x06063179) = 0 < G<int>(0x06004e6c);
-  G<bool>(0x0606316c) = 1 < G<char>(0x06004e17);
+  G<bool>(0x0606316c) = 1 < extras::unlock_saturn();
 }
 
 // 0x060666f0: the scroll-in/out step of the button-assignment screen: while 0x060752f7 is 1 (2) the offset
@@ -318,7 +319,7 @@ void f_06066a42()
     G<uchar>(0x06063185) = 0;
     G<uchar>(0x06063186) = 0;
     G<uchar>(0x06063187) = 0;
-    G<uchar>(0x06063164) = G<char>(0x06004e14) == 1;
+    G<uchar>(0x06063164) = extras::unlock_arcade_course() == 1;
     G<uchar>(0x06063165) = 0;
     if (G<char>(0x060752f1) == 4) G<char>(0x060752f1) = 0;
   } else if (choice == 1) {
@@ -337,7 +338,7 @@ void f_06066a42()
     G<uchar>(0x06063185) = 1;
     G<uchar>(0x06063186) = 1;
     G<uchar>(0x06063187) = 0;
-    G<uchar>(0x06063164) = G<char>(0x06004e15) == 1;
+    G<uchar>(0x06063164) = extras::unlock_saturn_course() == 1;
     G<uchar>(0x06063165) = G<uchar>(0x06075300);
   } else {
     const bool not_five = choice != 5;

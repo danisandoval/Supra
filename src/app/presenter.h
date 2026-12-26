@@ -44,6 +44,10 @@ bool shown_vdp1(sat::Machine& m, gfx::Vdp1View& vdp1, std::uint64_t& key);
 // The renderer's view of one of the beam clock's refreshes (`supra play`).
 gfx::BeamRefresh beam_refresh(const host::BeamClock::Refresh& r);
 
+// The settings the game's code and the capture read (D0010): the music, the bonus content, the event and the level of
+// detail, at the start of a played run and at each change in the settings menu. Never called by `run`.
+void apply_game_settings(const host::Settings& s);
+
 // It runs inside sat::Machine::on_field, the game's frame wait, so there is no game thread. Each field: window events,
 // the field's sound, the field's picture presented, the pads for the next field, then the wait for the next field's
 // deadline (host::FieldPacer: 60000/1001 fields a second, as the Saturn).

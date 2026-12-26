@@ -1,5 +1,6 @@
 // Ported from TITLEUSA.BIN (the front end, overlay at 0x06063000, loaded by 1.BIN's 0x06021BEC): functions at
 // 0x06070000-0x06070FFF, in address order.
+#include "game/extras.h"
 #include "game/functions.h"
 #include "game/port.h"
 
@@ -556,11 +557,12 @@ void f_06070b16(int param_1)
 undefined4 f_06070c2c()
 {
   undefined4 rows = 3;
-  int over = 2 < G<char>(0x06004e16) ? 1 : 0;
-  if (2 < G<char>(0x06004e17)) {
+  const int e17 = extras::unlock_saturn();
+  int over = 2 < extras::unlock_arcade() ? 1 : 0;
+  if (2 < e17) {
     over++;
   }
-  if (over == 2 && 1 < G<char>(0x06004e17)) {
+  if (over == 2 && 1 < e17) {
     G<byte>(0x0606362f) = 4;
     G<byte>(0x06063630) = 5;
     G<byte>(0x06063631) = 6;
@@ -576,7 +578,7 @@ undefined4 f_06070c2c()
     G<byte>(0x06063623) = 10;
     G<byte>(0x06063624) = 0xc;
     rows = 5;
-  } else if (G<char>(0x06004e17) < 2) {
+  } else if (e17 < 2) {
     G<byte>(0x06063622) = 0xc;
   } else {
     G<byte>(0x06063631) = 4;

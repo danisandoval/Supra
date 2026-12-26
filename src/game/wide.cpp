@@ -320,12 +320,14 @@ void add_caster(std::uint32_t model, const std::int32_t (&m)[12], const std::int
     ++g_state.stats.casters;
 }
 
+bool g_best_detail = true;  // (set_best_detail)
+
 bool best_detail_on() {
-    static const bool on = [] {
+    static const bool forced_off = [] {
         const char* e = std::getenv("SUPRA_LOD");
-        return !(e && std::string(e) == "game");
+        return e && std::string(e) == "game";
     }();
-    return on;
+    return g_best_detail && !forced_off;
 }
 
 Build& build() {
@@ -1127,6 +1129,7 @@ void count_shadowed(std::uint64_t receivers, std::uint64_t shadowed) {
 }
 
 bool best_detail() { return best_detail_on(); }
+void set_best_detail(bool on) { g_best_detail = on; }
 
 void set_shadow(bool hd) { g_state.shadow_hd = hd; }
 bool shadow_hd() { return g_state.shadow_hd; }

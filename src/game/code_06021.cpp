@@ -1,5 +1,6 @@
 // Ported from the decompiled main program (docs/porting.md): functions at 0x06021000-0x06021FFF, in address order.
 // The main loop and scene 0 (D0002).
+#include "game/extras.h"
 #include "game/functions.h"
 #include "game/lib.h"
 #include "game/port.h"
@@ -656,6 +657,7 @@ void f_06021c70()
       f_06025418();
       CodeRef{G<uint>(0x060d0020)}();
       f_06025418();
+      extras::race_music_poll();  // (the player chose another song in the settings menu, D0010)
       drew = true;
     }
     rate::end_step();

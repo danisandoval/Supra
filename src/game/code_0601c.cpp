@@ -1,4 +1,5 @@
 // Ported from the decompiled main program (docs/porting.md): functions at 0x0601C000-0x0601CFFF, in address order.
+#include "game/extras.h"
 #include "game/functions.h"
 #include "game/port.h"
 #include "game/rate.h"
@@ -428,6 +429,7 @@ void f_0601cb84()
   }
   if (G<int>(0x06006648) == 2) {
     f_060254fe(0x22);
+    extras::race_music_none();
     G<undefined4>(0x0600677c) = 3;
     f_06037bdc(0);
     f_0602ec7e();

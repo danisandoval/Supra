@@ -49,6 +49,7 @@ SettingsMenu::SettingsMenu(const std::filesystem::path& ini_path, const host::Se
     lines_.push_back({Line::Header, -1, host::SettingsGroup::Version});  // (a blank line)
     lines_.push_back({Line::Restart, -1, group});
     lines_.push_back({Line::Exit, -1, group});
+    lines_.push_back({Line::Quit, -1, group});
     for (std::size_t i = 0; i < lines_.size(); ++i)
         if (lines_[i].kind != Line::Header) selectable_.push_back(int(i));
 }
@@ -78,6 +79,7 @@ void SettingsMenu::open(bool first_start) {
     open_ = true;
     first_start_ = first_start;
     cursor_ = 0;
+    quit_armed_ = false;
     file_at_open_ = file_;
     held_ = {0xffff, 0xffff};  // the press that opened it (and anything held) is not taken as a menu input
     repeat_ = 0;
@@ -154,9 +156,17 @@ void SettingsMenu::input(const MenuInput& in) {
     const Line::Kind kind = lines_[std::size_t(line)].kind;
     if (pressed & kLeft) step(line, -1);
     if (pressed & kRight) step(line, +1);
+    const bool armed = std::exchange(quit_armed_, false);
     if (pressed & (kA | kC | kStart)) {
         if (kind == Line::Exit) close();
-        else if (kind == Line::Restart && restart_pending()) {
+        else if (kind == Line::Quit && !(pressed & kDirections)) {
+            if (armed) {
+                close();
+                quit_ = true;
+            } else {
+                quit_armed_ = true;
+            }
+        } else if (kind == Line::Restart && restart_pending()) {
             close();
             restart_ = true;
         } else if (kind == Line::Row) {
@@ -206,13 +216,22 @@ void SettingsMenu::draw(Canvas& c) const {
             continue;
         }
         if (selected) c.fill(12, y - 4, kWidth - 24, 16, 255, 255, 255, 28);
+        if (l.kind == Line::Quit) {
+            font_.draw(c, kLabelX, y, "QUIT TO WINDOWS", selected ? (quit_armed_ ? Ink::Orange : Ink::Yellow) : Ink::White);
+            if (selected) {
+                note = "ENDS SUPRA. AN UNFINISHED RACE IS LOST";
+                status = quit_armed_ ? "PRESS A AGAIN TO QUIT" : "PRESS A OR START";
+                if (quit_armed_) status_ink = Ink::Yellow;
+            }
+            continue;
+        }
         if (l.kind == Line::Restart || l.kind == Line::Exit) {
             const bool restart = l.kind == Line::Restart;
             const bool on = !restart || restart_pending();
-            font_.draw(c, kLabelX, y, restart ? "RESTART" : "EXIT",
+            font_.draw(c, kLabelX, y, restart ? "RESTART" : "BACK TO THE GAME",
                        !on ? Ink::Grey : selected ? Ink::Yellow : Ink::White, on ? 255 : 110);
             if (selected) {
-                note = restart ? "STARTS SUPRA AGAIN WITH THESE" : "BACK TO THE GAME";
+                note = restart ? "STARTS SUPRA AGAIN WITH THESE" : "CLOSES THIS MENU";
                 status = restart ? (on ? "PRESS A OR START" : "NOTHING WAITS FOR A RESTART") : "PRESS A. B OR F1 ALSO CLOSE";
             }
             continue;

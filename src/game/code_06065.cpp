@@ -1,5 +1,6 @@
 // Ported from TITLEUSA.BIN (the front end, overlay at 0x06063000, loaded by 1.BIN's 0x06021BEC): functions at
 // 0x06065000-0x06065FFF, in address order.
+#include "game/extras.h"
 #include "game/functions.h"
 #include "game/port.h"
 #include "game/rate.h"
@@ -72,6 +73,7 @@ void f_06065140()
   G<int>(0x06006548) = 2;
   G<uchar>(0x060752a3) = 0;
   G<uchar>(0x060752a4) = 0;
+  extras::refresh_menu();
   G<uchar>(0x060630f9) = G<char>(0x06006bf9) == 1 || G<char>(0x06006b90) != 0;
   G<uchar>(0x06006bfb) = 0;
   G<int>(0x060752ac) = 0xc80000;
@@ -149,7 +151,8 @@ void f_06065430()
     both_pads = true;
     G<uchar>(0x0606311d) = 0x1c;
   }
-  if (1 < G<char>(0x06004e17)) G<uchar>(0x0606311d) = 0x1c;
+  const bool vs_open = 1 < extras::unlock_saturn();
+  if (vs_open) G<uchar>(0x0606311d) = 0x1c;
   const int p = page;
   int shown = 0;
   for (int i = 0; i < G<char>(0x060630e8 + p); i++) {
@@ -159,14 +162,14 @@ void f_06065430()
       lit = 1;
     } else {
       lit = 0;
-      if (page == 1 && i == 3 && !both_pads && G<char>(0x06004e17) < 2) dimmed = 1;
+      if (page == 1 && i == 3 && !both_pads && !vs_open) dimmed = 1;
     }
     if (G<char>(0x060630ea + i + row) == 1) {
       f_06069b24(i, lit, shown, dimmed);
       shown = shown + 1;
     }
   }
-  const bool skip3 = page == 1 && !both_pads && G<char>(0x06004e17) < 2;
+  const bool skip3 = page == 1 && !both_pads && !vs_open;
   if ((G<ushort>(0x060752be) & G<ushort>(0x06006614)) == 0) {
     if ((G<ushort>(0x060752c0) & G<ushort>(0x06006614)) == 0) {
       Ptr<char> cursor = P<char>(0x060752a1 + p);
@@ -211,6 +214,8 @@ void f_06065430()
         G<uchar>(0x06006bfb) = 2;
       } else if (G<char>(0x06006bf8) >= 3 && (G<ushort>(0x06006610) & 0x10) != 0) {
         G<uchar>(0x06006bfb) = 3;
+      } else if (extras::menu_event() != 0) {  // (none of the buttons held: the settings menu's event, D0010)
+        G<uchar>(0x06006bfb) = (uchar)extras::menu_event();
       } else if (G<char>(0x06006b90) == 0) {
         go = 0;
       }

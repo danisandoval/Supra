@@ -1,0 +1,98 @@
+# GLOBAL NET EVENT 1, the Christmas one, with 0x06006BF9 poked to 1 at the first-run screens' ARE YOU SURE (what the
+# button code on OPTIONS sets; gates.ps1 pokes both sides) and X held on the menu's confirm. The first-run answers
+# and the title as to_race.inp, then:
+1300-1305 P1_A                # CORRECT? YES
+1700-1705 P1_Start            # longitude: the default
+2200-2205 P1_Start            # nationality: USA
+2500-2505 P1_A                # ARE YOU SURE? YES
+3100-3105 P1_Start            # title: PRESS START
+3400-3401 P1_Up               # main menu: GLOBAL NET EVENT, the last item
+3490-3510 P1_X                # which event
+3500-3505 P1_Start
+4000-4005 P1_Start            # SELECT CAR: the first
+4150-4155 P1_Start            # AT
+# The race as trace.lua's autopilot drove it (sign=-1,look=8; oracle run evap1):
+5552-6011 P1_B
+5554-5929 P1_Right
+5932-5939 P1_Right
+5942 P1_Right
+5944-5949 P1_Right
+5955-5959 P1_Right
+5961 P1_Left
+5965-5967 P1_Right
+5968-5972 P1_Left
+5978-6043 P1_Left
+6044-6051 P1_B
+6044-6048 P1_Right
+6049-6083 P1_Left
+6058-6063 P1_B
+6084-7797 P1_B
+6094-6341 P1_Left
+6344-6353 P1_Left
+6358-6367 P1_Left
+6370-6377 P1_Left
+6380-6389 P1_Left
+6395-6401 P1_Left
+6407-6413 P1_Left
+6418-6802 P1_Left
+6804-7751 P1_Left
+7752-7756 P1_Right
+7757-7765 P1_Left
+7766-7851 P1_Right
+7855-7861 P1_Right
+7862-7873 P1_B
+7862-7866 P1_Left
+7867-7887 P1_Right
+7888-7899 P1_B
+7900-7913 P1_Right
+7914-7923 P1_B
+7924-7937 P1_Right
+7938-7947 P1_B
+7948-7961 P1_Right
+7962-7971 P1_B
+7972-7985 P1_Right
+7986-7995 P1_B
+7996-8011 P1_Right
+8012-8021 P1_B
+8022-8037 P1_Right
+8038-8048 P1_B
+8049-8062 P1_Right
+8063-8074 P1_B
+8073-8197 P1_Right
+8079-8080 P1_B
+8083-8254 P1_B
+8198-8310 P1_Left
+8311-8326 P1_B
+8311-8322 P1_Right
+8323-8338 P1_Left
+8339-8346 P1_B
+8339-8344 P1_Right
+8347-8358 P1_Left
+8359-8370 P1_B
+8371-8384 P1_Left
+8385-8394 P1_B
+8395-8406 P1_Left
+8407-8416 P1_B
+8417-8430 P1_Left
+8431-8710 P1_B
+8441-8608 P1_Left
+8614-8624 P1_Left
+8630-8636 P1_Left
+8638 P1_Right
+8642-8646 P1_Left
+8647-8648 P1_Right
+8650 P1_Right
+8653 P1_Left
+8655-8658 P1_Left
+8659-8663 P1_Right
+8669-8738 P1_Right
+8739-8778 P1_B
+8739-8743 P1_Left
+8744-8982 P1_Right
+8807-9038 P1_B
+8983-8987 P1_Left
+8988-8996 P1_Right
+8997-9082 P1_Left
+9084 P1_Left
+9085 P1_B
+9085 P1_Right

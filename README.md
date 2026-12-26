@@ -21,6 +21,7 @@ every screen was compared, frame by frame and by memory, against the original ga
 - [Features](#features)
   - [Plug and Play](#plug-and-play)
   - [Settings Menu](#settings-menu)
+  - [Extras](#extras)
   - [The Original Game, Exactly](#the-original-game-exactly)
   - [HD Version](#hd-version)
   - [CRT Version](#crt-version)
@@ -63,6 +64,20 @@ copies or unpacks it.
 Press **F1** on the keyboard or **Back** on the controller, anywhere in the game, to open the settings, drawn in the
 game's own style with its fonts. The game pauses while it is open. Each row says what it does and whether it applies
 now or after a restart; your changes are saved to `supra.ini`, comments kept. Editing `supra.ini` by hand still works.
+The last line, **QUIT TO WINDOWS**, closes Supra.
+
+#### Extras
+
+Under GAME in the settings menu, all off until you choose them:
+
+- **MUSIC**: any of the disc's race songs in every race, changed even while you drive. The qualifying heat has no
+  music, as in the original.
+- **BONUS = ALL**: everything a finished game unlocks. The setting itself writes nothing to your save; what you
+  win and the times you set with it on are saved as usual. On the Saturn side's car select, X
+  picks the Sega Racing Prototype, Z on the Toyota Supra the Celica GT-Four and Z on the Alfa Romeo the Lancia Delta;
+  the Exhibition race plays the Sega Rally song.
+- **EVENT**: the game's three dated events, Christmas, Valentine's Hit & Run and April Fools, as GLOBAL NET EVENT at the
+  end of the Saturn side's menu.
 
 #### The Original Game, Exactly
 
@@ -79,7 +94,8 @@ original picture is kept too: the Saturn renderer at the game's own resolution, 
 - A modern 3D renderer: perspective-correct textures, a real depth buffer, and every model drawn in floating point from
   the game's own model data, in place of the Saturn's integer screen maths.
 - The course drawn further ahead with no pop-in near the car (or the whole course), trackside objects and spectators
-  across the whole wide picture, and the cars at their best level of detail at every distance.
+  across the whole wide picture, and the cars at their best level of detail at every distance (`DETAIL = GAME` brings
+  back the original's).
 - Crisp car shadows laid on the road under each car, in the shape of the game's own.
 - Nearest, bilinear or anisotropic texture filtering.
 

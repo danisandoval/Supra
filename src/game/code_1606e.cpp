@@ -1,6 +1,7 @@
 // Ported from the decompiled tagged overlay 0STC/SRCSCARU.BIN (tag 1): functions at 0x1606E000-0x1606EFFF, in address
 // order (SH-2 addresses 0x0606E000-0x0606EFFF). The compiler runtime (16.16 multiply, variable shifts, memmove, memset,
 // strncpy and the divide unit helpers) lives here.
+#include "game/extras.h"
 #include "game/functions.h"
 #include "game/rate.h"
 
@@ -430,7 +431,7 @@ void f_1606ef8c()
   G<undefined4>(0x0607788c) = 0;
   G<undefined1>(0x06077894) = 0;
   if (G<char>(0x06004e5b) == '\x01' && (G<char>(0x06004e39) == '\0' || G<char>(0x06004e39) == '\a') &&
-      '\x02' < G<char>(0x06004e16) && '\x02' < G<char>(0x06004e17)) {
+      2 < extras::unlock_arcade() && 2 < extras::unlock_saturn()) {
     G<undefined1>(0x06077894) = 1;
   }
   G<undefined1>(0x06077895) = 0;
@@ -442,7 +443,7 @@ void f_1606ef8c()
   G<undefined1>(0x0607789f) = 0;
   G<undefined1>(0x060778a0) = 0;
   if (G<char>(0x06004e39) != '\x04' && G<char>(0x06004e39) != '\x05' && G<char>(0x06004e39) != '\x06' &&
-      G<char>(0x06004e5b) == '\x01' && '\x01' < G<char>(0x06004e17)) {
+      G<char>(0x06004e5b) == '\x01' && 1 < extras::unlock_saturn()) {
     G<undefined1>(0x060778a0) = 1;
   }
   G<undefined1>(0x060778a1) = 0;

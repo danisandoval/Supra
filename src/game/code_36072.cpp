@@ -1,3 +1,4 @@
+#include "game/extras.h"
 #include "game/functions.h"
 
 namespace spe::game {
@@ -264,11 +265,11 @@ void f_360725bc()
   G<undefined4>(0x0607401c) = 0;
   G<undefined4>(0x06074020) = 0;
   G<char>(0x06074024) = 3;
-  G<undefined1>(0x0606e030) = 0 < G<char>(0x06004e17);
+  G<undefined1>(0x0606e030) = 0 < extras::unlock_saturn();
   if (G<undefined1>(0x0606e030) != 0) {
     G<char>(0x06074024) = 4;
   }
-  G<undefined1>(0x0606e02f) = G<char>(0x06004e15) == 1;
+  G<undefined1>(0x0606e02f) = extras::unlock_saturn_course() == 1;
   if (G<undefined1>(0x0606e02f) != 0) {
     G<char>(0x06074024) = G<char>(0x06074024) + 1;
   }
@@ -276,7 +277,7 @@ void f_360725bc()
   G<undefined1>(0x06074026) = 0;
   G<undefined1>(0x06074027) = G<undefined1>(0x06074025);
   G<undefined1>(0x06074028) = G<undefined1>(0x06074026);
-  G<undefined1>(0x06074029) = 1 < G<char>(0x06004e17);
+  G<undefined1>(0x06074029) = 1 < extras::unlock_saturn();
   G<undefined1>(0x0607402a) = 0;
   G<undefined1>(0x0607402b) = 0;
   G<undefined1>(0x0607402c) = 0;

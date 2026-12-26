@@ -1,4 +1,5 @@
 // Ported from the decompiled main program (docs/porting.md): functions at 0x0601f000-0x0601ffff, in address order.
+#include "game/extras.h"
 #include "game/functions.h"
 #include "game/port.h"
 #include "game/rate.h"
@@ -36,7 +37,7 @@ void f_0601f00c(int param_1)
         if (G<int>(0x06006590 + param_1 * 16) == 2) {
           if (G<int>(0x06006bc4) == 0) {
             G<int>(0x06006bc4) = 1;
-            f_06022c56(G<uint>(G<int>(0x0600622c + rec) * 4 + G<int>(0x060425bc)));
+            f_06022c56(extras::race_music_start(G<uint>(G<int>(0x0600622c + rec) * 4 + G<int>(0x060425bc))));
           }
           G<int>(0x0600677c + param_1 * 4) = 0;
           G<uint>(0x06006154 + param_1 * 4) = 0x0601f3b8;
@@ -86,7 +87,7 @@ void f_0601f1c2(int param_1)
       if (G<int>(0x06006590 + param_1 * 16) == 2) {
         if (G<int>(0x06006bc4) == 0) {
           G<int>(0x06006bc4) = 1;
-          f_06022c56(G<uint>(G<int>(0x0600622c + rec) * 4 + G<int>(0x060425bc)));
+          f_06022c56(extras::race_music_start(G<uint>(G<int>(0x0600622c + rec) * 4 + G<int>(0x060425bc))));
         }
         G<int>(0x0600677c + param_1 * 4) = 0;
         G<uint>(0x06006154 + param_1 * 4) = 0x0601f47c;
@@ -268,7 +269,7 @@ void f_0601f87c()
   }
   while (f_06025418() != 1) {
   }
-  while (f_06025610(0x2e) != 1) {
+  while (f_06025610(int(extras::race_music(0x2e))) != 1) {
   }
   G<undefined4>(0x0600678c) = 1;
   G<undefined4>(0x06006658) = 0;
@@ -286,7 +287,7 @@ void f_0601f8d8()
       G<int>(0x06006648) = G<int>(0x06006648) - 1;
     }
     if (G<int>(0x06006648) == 2) {
-      f_060254fe(0x2e);
+      f_060254fe(int(extras::race_music_start(0x2e)));
       G<undefined4>(0x0600677c) = 3;
       f_06037bdc(0);
       f_0602ec7e();

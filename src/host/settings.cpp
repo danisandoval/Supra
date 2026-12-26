@@ -146,6 +146,67 @@ bool parse_shadow(const std::string& text, int& shadow) {
 
 std::string shadow_text(int shadow) { return shadow == 1 ? "hd" : "game"; }
 
+bool parse_detail(const std::string& text, int& detail) {
+    if (text == "game") return detail = 0, true;
+    if (text == "best") return detail = 1, true;
+    return false;
+}
+
+std::string detail_text(int detail) { return detail == 0 ? "game" : "best"; }
+
+namespace {
+// The disc's songs as SOUND on the OPTIONS screen names them, with their entries in the game's sound table.
+constexpr struct {
+    const char* name;
+    int entry;
+} kSongs[] = {{"game", 0},
+              {"so-high", 0x23},
+              {"are-u-wake-up", 0x25},
+              {"dont-drop-me", 0x24},
+              {"sonic-drive", 0x2b},
+              {"intense", 0x29},
+              {"rising-high", 0x2f},
+              {"brave-nu-charge", 0x2c},
+              {"higher-streamer", 0x2a},
+              {"condition-red", 0x26},
+              {"inductee", 0x2d},
+              {"target", 0x27},
+              {"loose-control", 0x28},
+              {"cool-tropics", 0x2e},
+              {"regen", 0x7c},
+              {"conditioned-reflex", 0x7f}};
+}  // namespace
+
+bool parse_music(const std::string& text, int& music) {
+    for (const auto& s : kSongs)
+        if (text == s.name) return music = s.entry, true;
+    return false;
+}
+
+std::string music_text(int music) {
+    for (const auto& s : kSongs)
+        if (music == s.entry) return s.name;
+    return "game";
+}
+
+bool parse_bonus(const std::string& text, bool& all) {
+    if (text == "earned") return all = false, true;
+    if (text == "all") return all = true, true;
+    return false;
+}
+
+bool parse_event(const std::string& text, int& event) {
+    if (text == "off") return event = 0, true;
+    if (text == "christmas") return event = 1, true;
+    if (text == "valentine") return event = 2, true;
+    if (text == "april") return event = 3, true;
+    return false;
+}
+
+std::string event_text(int event) {
+    return event == 1 ? "christmas" : event == 2 ? "valentine" : event == 3 ? "april" : "off";
+}
+
 bool parse_display(const std::string& text, int& display) {
     if (text == "sharp") return display = 0, true;
     if (text == "crt") return display = 1, true;
@@ -205,6 +266,15 @@ const std::vector<KeyEntry>& key_entries() {
          "; The game's logic rate: 60 (a real game step every field, no in-between pictures) or 30 (the game\n"
          "; steps every second field, as on the Saturn). Taken when a race starts. No effect with\n"
          "; resolution = original (always 30 there)."},
+        {"game", "music", [](const Settings& s) { return music_text(s.music); },
+         "; The races' song: game (the game's own choice for each race) or so-high, are-u-wake-up, dont-drop-me,\n"
+         "; sonic-drive, intense, rising-high, brave-nu-charge, higher-streamer, condition-red, inductee, target,\n"
+         "; loose-control, cool-tropics, regen or conditioned-reflex (Sega Rally's). The qualifying heat has none."},
+        {"game", "bonus", [](const Settings& s) { return std::string(s.bonus ? "all" : "earned"); },
+         "; The bonus cars, courses and modes: earned (as your save has them) or all (open; your save's own unlocks\n"
+         "; are not changed). On the SATURN SIDE's car select, X or Z picks a bonus car."},
+        {"game", "event", [](const Settings& s) { return event_text(s.event); },
+         "; The event GLOBAL NET EVENT starts on the SATURN SIDE's menu: off, christmas, valentine or april."},
         {"game", "check_updates", [](const Settings& s) { return std::string(s.check_updates ? "true" : "false"); },
          "; true: at a start, the game asks GitHub for its latest release and, when there is a newer one, offers once\n"
          "; to download and install it (your settings and saves are kept). false: no check."},
@@ -254,6 +324,10 @@ const std::vector<KeyEntry>& key_entries() {
          "; The cars' shadows with the modern renderer: hd (the default: the game's shadow shape, crisp and half dark,\n"
          "; laid on the surface under each car, following its slope and kerbs) or game (the game's own shadow\n"
          "; polygons). No effect with the saturn renderer or resolution = original."},
+        {"video", "detail", [](const Settings& s) { return detail_text(s.detail); },
+         "; The level of detail with the modern renderer: best (the default: the most detailed models at every\n"
+         "; distance) or game (simpler models far away, as on the Saturn). No effect with the saturn renderer or\n"
+         "; resolution = original."},
         {"video", "display", [](const Settings& s) { return display_text(s.display); },
          "; The version (D0006): sharp (the HD version: the picture scaled to the window, every dot square, at\n"
          "; `resolution`) or crt (the CRT version: a CRT's picture at the window's size, scanlines, a phosphor mask\n"
@@ -317,6 +391,10 @@ void copy_setting(const Settings& from, Settings& to, const std::string& key) {
     if (key == "disc") to.disc = from.disc;
     else if (key == "settings_shown") to.settings_shown = from.settings_shown;
     else if (key == "tick") to.tick = from.tick;
+    else if (key == "music") to.music = from.music;
+    else if (key == "bonus") to.bonus = from.bonus;
+    else if (key == "event") to.event = from.event;
+    else if (key == "detail") to.detail = from.detail;
     else if (key == "check_updates") to.check_updates = from.check_updates;
     else if (key == "update_notified") to.update_notified = from.update_notified;
     else if (key == "scale") to.scale = from.scale;
@@ -346,6 +424,10 @@ bool parse_setting(const std::string& key, const std::string& text, Settings& s)
     if (key == "disc") t.disc = text, ok = true;
     else if (key == "settings_shown") ok = parse_bool(text, t.settings_shown);
     else if (key == "tick") ok = parse_tick(text, t.tick);
+    else if (key == "music") ok = parse_music(text, t.music);
+    else if (key == "bonus") ok = parse_bonus(text, t.bonus);
+    else if (key == "event") ok = parse_event(text, t.event);
+    else if (key == "detail") ok = parse_detail(text, t.detail);
     else if (key == "check_updates") ok = parse_bool(text, t.check_updates);
     else if (key == "update_notified") t.update_notified = text, ok = true;
     else if (key == "scale") {
@@ -434,6 +516,10 @@ bool load_settings(const fs::path& path, Settings& out, std::vector<std::string>
     if (auto v = doc.value("video", "anisotropy"); v && !parse_anisotropy(*v, out.anisotropy)) bad("anisotropy", *v);
     if (auto v = doc.value("video", "geometry"); v && !parse_geometry(*v, out.geometry)) bad("geometry", *v);
     if (auto v = doc.value("video", "shadow"); v && !parse_shadow(*v, out.shadow)) bad("shadow", *v);
+    if (auto v = doc.value("video", "detail"); v && !parse_detail(*v, out.detail)) bad("detail", *v);
+    if (auto v = doc.value("game", "music"); v && !parse_music(*v, out.music)) bad("music", *v);
+    if (auto v = doc.value("game", "bonus"); v && !parse_bonus(*v, out.bonus)) bad("bonus", *v);
+    if (auto v = doc.value("game", "event"); v && !parse_event(*v, out.event)) bad("event", *v);
     if (auto v = doc.value("video", "display"); v && !parse_display(*v, out.display)) bad("display", *v);
     if (auto v = doc.value("video", "crt_mask"); v && !parse_crt_mask(*v, out.crt_mask)) bad("crt_mask", *v);
     if (auto v = doc.value("video", "crt_strength"); v && !parse_crt_strength(*v, out.crt_strength))

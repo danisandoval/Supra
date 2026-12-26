@@ -4,6 +4,7 @@
 #include <bit>
 #include <cstdint>
 
+#include "game/extras.h"
 #include "game/functions.h"
 #include "game/port.h"
 #include "game/rate.h"
@@ -430,14 +431,15 @@ void f_06064b80()
   G<uchar>(0x060752a4) = 0;
   G<uchar>(0x060752a7) = 0;
   G<short>(0x060752aa) = -255;
-  const signed char e16 = G<signed char>(0x06004e16);
+  const signed char e16 = extras::unlock_arcade();
+  const signed char e17 = extras::unlock_saturn();
   G<uchar>(0x060630eb) = e16 >= 2 ? 1 : 0;
   G<uchar>(0x060630ec) = e16 >= 1 ? 1 : 0;
   G<uchar>(0x060630f3) = 0;
-  if (G<signed char>(0x06004e17) >= 1) G<uchar>(0x060630f3) = 1;
+  if (e17 >= 1) G<uchar>(0x060630f3) = 1;
   G<uchar>(0x060630f5) = 1;
   G<uchar>(0x060630f9) = G<uchar>(0x06006b90) != 0 ? 1 : 0;
-  if (G<signed char>(0x06004e17) >= 2) {
+  if (e17 >= 2) {
     G<uchar>(0x0606310c) = 1;
     G<uchar>(0x0606310d) = G<int>(0x0600694c) == -3 ? 0 : 1;
   }

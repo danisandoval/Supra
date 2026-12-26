@@ -25,7 +25,30 @@ const std::vector<SettingsRow>& settings_rows() {
         std::vector<SettingsRow> r;
         r.push_back({SettingsGroup::Version, "display", "VERSION", "HD: SHARP. CRT: AS ON A CRT SCREEN",
                      {{"sharp", "HD"}, {"crt", "CRT"}}, SettingWhen::Now});
-        std::vector<SettingsValue> hd = {{"window", "WINDOW"}};
+        r.push_back({SettingsGroup::Game, "music", "MUSIC", "THE RACE SONG. QUALIFYING HAS NONE",
+                     {{"game", "GAME"},
+                      {"so-high", "SO HIGH"},
+                      {"are-u-wake-up", "ARE U WAKE UP"},
+                      {"dont-drop-me", "DONT DROP ME"},
+                      {"sonic-drive", "SONIC DRIVE"},
+                      {"intense", "INTENSE"},
+                      {"rising-high", "RISING HIGH"},
+                      {"brave-nu-charge", "BRAVE NU CHARGE"},
+                      {"higher-streamer", "HIGHER STREAMER"},
+                      {"condition-red", "CONDITION RED"},
+                      {"inductee", "INDUCTEE"},
+                      {"target", "TARGET"},
+                      {"loose-control", "LOOSE CONTROL"},
+                      {"cool-tropics", "COOL TROPICS"},
+                      {"regen", "REGEN"},
+                      {"conditioned-reflex", "CONDITIONED REFLEX"}},
+                     SettingWhen::Now});
+        r.push_back({SettingsGroup::Game, "bonus", "BONUS", "ALL: X OR Z ON SATURN SIDE CARS",
+                     {{"earned", "EARNED"}, {"all", "ALL"}}, SettingWhen::Now});
+        r.push_back({SettingsGroup::Game, "event", "EVENT", "NET EVENT ON THE SATURN SIDE MENU",
+                     {{"off", "OFF"}, {"christmas", "XMAS"}, {"valentine", "HIT-RUN"}, {"april", "APRIL"}},
+                     SettingWhen::Now});
+        std::vector<SettingsValue> hd ={{"window", "WINDOW"}};
         for (const SettingsValue& v : range(2, 8, 1, "X")) hd.push_back(v);
         hd.push_back({"original", "ORIGINAL"});
         r.push_back({SettingsGroup::Hd, "resolution", "RESOLUTION", "THE SIZE THE PICTURE IS DRAWN AT", hd,
@@ -58,6 +81,8 @@ const std::vector<SettingsRow>& settings_rows() {
                      {{"float", "FLOAT"}, {"game", "GAME"}}, SettingWhen::Restart});
         r.push_back({SettingsGroup::Picture, "shadow", "CAR SHADOWS", "HD: CRISP. ON THE ROAD UNDER THE CAR",
                      {{"hd", "HD"}, {"game", "GAME"}}, SettingWhen::Now});
+        r.push_back({SettingsGroup::Picture, "detail", "DETAIL", "GAME: SIMPLER MODELS FAR AWAY",
+                     {{"best", "BEST"}, {"game", "GAME"}}, SettingWhen::Now});
         r.push_back({SettingsGroup::Picture, "draw_distance", "DRAW DISTANCE", "EXTENDED: 8 EXTRA BLOCKS EACH WAY",
                      {{"extended", "EXTENDED"}, {"full", "FULL"}, {"game", "GAME"}}, SettingWhen::Restart});
         // (taken when a race starts: the menu sets it now, the next race runs at it; D0007)
@@ -76,6 +101,7 @@ const std::vector<SettingsRow>& settings_rows() {
 std::string_view group_label(SettingsGroup group) {
     switch (group) {
     case SettingsGroup::Version: return "";
+    case SettingsGroup::Game: return "GAME";
     case SettingsGroup::Hd: return "HD VERSION";
     case SettingsGroup::Crt: return "CRT VERSION";
     case SettingsGroup::Picture: return "PICTURE";
@@ -146,6 +172,7 @@ bool row_enabled(const SettingsRow& row, const Settings& s, std::string* why) {
     const std::string_view k = row.key;
     switch (row.group) {
     case SettingsGroup::Version: return true;
+    case SettingsGroup::Game: return true;
     case SettingsGroup::Hd:
         if (s.display == 1) return no("THE CRT VERSION IS CHOSEN");
         return true;
@@ -157,7 +184,7 @@ bool row_enabled(const SettingsRow& row, const Settings& s, std::string* why) {
         if (play_resolution(s) == 0) return no("NO EFFECT AT THE ORIGINAL RESOLUTION");
         if (k == "hud" && s.aspect > 0 && s.aspect < 4.0 / 3.0 + 1e-3) return no("NO EFFECT AT 4:3");
         if ((k == "texture_filter" || k == "anisotropy" || k == "geometry" || k == "draw_distance" ||
-             k == "shadow") &&
+             k == "shadow" || k == "detail") &&
             s.renderer != 1)
             return no("NEEDS THE MODERN RENDERER");
         if (k == "anisotropy" && s.texture_filter != 2) return no("SET TEXTURES TO ANISO");

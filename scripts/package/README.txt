@@ -39,6 +39,14 @@ The settings menu chooses how the game is shown and run; supra.ini holds the sam
   one, for smoother motion. The GAME LOGIC row of the settings menu sets it back to 30.
 - The SCREEN row switches between full screen and a window.
 
+Extras
+Under GAME in the settings menu, all off until you choose them:
+- MUSIC: any of the disc's race songs in every race. The qualifying heat has no music, as in the original.
+- BONUS set to ALL: the cars, courses and modes a finished game unlocks. On the Saturn side's car select, X picks the
+  Sega Racing Prototype, Z on the Toyota Supra the Celica GT-Four and Z on the Alfa Romeo the Lancia Delta.
+- EVENT: the Christmas, Valentine's (Hit & Run) or April Fools event, as GLOBAL NET EVENT on the Saturn side's menu.
+The last line of the settings menu, QUIT TO WINDOWS, closes the game.
+
 Where things live (all in this folder)
 - supra.ini    your settings, with a comment on each. Edit it while the game is closed; it is made again with its
                defaults if you delete it.

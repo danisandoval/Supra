@@ -13,6 +13,7 @@
 #endif
 
 #include "app/widescreen.h"
+#include "game/extras.h"
 #include "game/rate.h"
 #include "game/wide.h"
 #include "sat/devices.h"
@@ -597,7 +598,13 @@ void Presenter::set_settings_menu(SettingsMenu* menu, const host::Settings& star
     shot_row_ = shot_row;
 }
 
+void apply_game_settings(const host::Settings& s) {
+    game::extras::set({s.music, s.bonus, s.event});
+    game::wide::set_best_detail(s.detail != 0);
+}
+
 void Presenter::apply_live(const host::Settings& s) {
+    apply_game_settings(s);
     // The resolution between enhanced sizes (original against enhanced turns the capture on or off: a restart).
     const int res = host::play_resolution(s);
     if ((res == gfx::kResolutionOriginal) == (options_.resolution == gfx::kResolutionOriginal)) options_.resolution = res;
@@ -695,6 +702,7 @@ void Presenter::hold(sat::Machine& m, bool first_start) {
         rate_anchor_ns_ = -1;
     }
     pad_latch_ = window_.pads();
+    if (menu_->take_quit()) throw sat::Machine::StopRun{};
     if (menu_->take_restart() && start_again_) {
         if (start_again_()) throw sat::Machine::StopRun{};
         std::fprintf(stderr, "play: Supra could not be started again\n");

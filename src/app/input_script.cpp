@@ -128,15 +128,28 @@ bool EventClock::pass_pads(std::uint64_t field, std::array<std::uint16_t, 2>& pa
 }
 
 void EventClock::port_state(const std::string& state, std::uint64_t field) {
-    const std::size_t n = seen_[state]++;
+    std::size_t n = seen_[state]++;
     const auto it = oracle_.find(state);
-    if (it == oracle_.end() || n >= it->second.size()) return;  // not in the oracle run: keep the last offset
+    if (it == oracle_.end()) return;  // not in the oracle run: keep the last offset
     const bool pass = state.rfind(kPassPrefix, 0) == 0;
     // A pass anchor puts the pass's pad read on the oracle's own latch frame whatever --input-delay is (that delay
     // is for the frames between state events): the port plays oracle frame (field + offset - delay).
-    const std::int64_t offset =
-        std::int64_t(it->second[n]) - std::int64_t(field) + (pass ? delay_ - kPassLatch : 0);
-    const bool near = offset - offset_ <= kPassSlack && offset_ - offset <= kPassSlack;
+    const auto offset_of = [&](std::size_t i) {
+        return std::int64_t(it->second[i]) - std::int64_t(field) + (pass ? delay_ - kPassLatch : 0);
+    };
+    const auto is_near = [&](std::int64_t o) { return o - offset_ <= kPassSlack && offset_ - o <= kPassSlack; };
+    // The counter counts the course load too, then starts again at 0 for the race, and the two sides load for a
+    // different number of passes: a number can have come once more on one side. A pass takes the occurrence at the
+    // current offset, not the nth.
+    if (pass && (n >= it->second.size() || !is_near(offset_of(n))))
+        for (std::size_t i = 0; i < it->second.size(); ++i)
+            if (is_near(offset_of(i))) {
+                n = i;
+                break;
+            }
+    if (n >= it->second.size()) return;  // seen more often than in the oracle run: keep the last offset
+    const std::int64_t offset = offset_of(n);
+    const bool near = is_near(offset);
     if (pass) {
         if (!near) return;
         last_pass_ = std::int64_t(field);

@@ -274,6 +274,28 @@ foreach ($k in 300, 1500) {
   $gates += @{ n = "bon_zgo$k"; a = @("--event", "00000001/00000005/3aad19e4/7ffffeff/00000000#2+$k", "--fields", "$(5500 + $k)", "--frames", "$(5700 + $k)") + (Get-BonusArgs "z") + @("--pass", "060425d4:4", "--port-lag=-2", "--masks", $bm, "--vdp1-lag", "0") }
 }
 $gates += @{ n = "bon_zend"; a = @("--event", "00000001/00000005/3aad19e4/7ffffeff/00000001+30", "--fields", "8100", "--frames", "8300") + (Get-BonusArgs "z") + @("--pass", "060425d4:4", "--port-lag=-2", "--masks", $bm, "--vdp1-lag", "0") }
+# The dated events of GLOBAL NET EVENT (D0010; modes 4, 5 and 6): 0x06006BF9, what the button code on OPTIONS sets,
+# poked to 1 at ARE YOU SURE on both sides, and X, Y or Z held on the menu's confirm (event_1/2/3.inp). Alignment runs
+# evap1 and evap3 (trace.lua's autopilot; the scripts hold its presses) and ev2 (the gas and a weave over the cones).
+$BE = "00000000/00000001/0606d04a/00000029/00000000=06006bf9:1=0x01"
+function Get-EventArgs($n, $align) {
+  $pa = "--input-align local/oracle/$align/scenes.tsv --input-delay 3 --counter 060425d4:4@00000001/00000005 --poke-at $BE --poke-at $S5=060425d4:4=0x444 --poke-at $S5=0600620c:4=3 --poke-at $S5=06006230:4=3"
+  return @("--input", "tools/oracle/inputs/event_$n.inp", "--scene", $sc5, "--oracle-poke", $BE, "--port-args", $pa, "--pass", "060425d4:4", "--port-lag=-2", "--masks", $bm, "--vdp1-lag", "0")
+}
+# The first point is go + 300 for Christmas and + 400 for the others, and the results' + 400, not + 200: the port's dump is
+# one pass back (--port-lag -2), and April's cars 5 and 6 change places on the pass after + 300's and SRCRSLT fills its
+# table on the one after + 200's. At + 400 Christmas's 0x060417E8 steps the same way and 0x06046ECC, the last drawn car's
+# colour pair, is an earlier car of the same pass on the oracle (B0003, as masks/title2.tsv).
+foreach ($k in 300, 1500, 3000) {
+  $gates += @{ n = "ev1_go$k"; a = @("--event", "00000001/00000005/432b6ef6/0000001c/00000000#2+$k", "--fields", "$(5600 + $k)", "--frames", "$(5850 + $k)") + (Get-EventArgs 1 "evap1") }
+}
+foreach ($k in 400, 1500, 3000) {
+  $gates += @{ n = "ev2_go$k"; a = @("--event", "00000001/00000005/432b6ef6/ffec0000/00000000#2+$k", "--fields", "$(5450 + $k)", "--frames", "$(5680 + $k)") + (Get-EventArgs 2 "ev2") }
+  $gates += @{ n = "ev3_go$k"; a = @("--event", "00000001/00000005/432b6ef6/0000001c/00000000#2+$k", "--fields", "$(5450 + $k)", "--frames", "$(5690 + $k)") + (Get-EventArgs 3 "evap3") }
+}
+foreach ($e in @{ e = 1; f = 9700 }, @{ e = 3; f = 9540 }) {
+  $gates += @{ n = "ev$($e.e)_res400"; a = @("--event", "00000001/00000007/432b6ef6/0000001c/00000004+400", "--fields", "$($e.f)", "--frames", "$($e.f)") + (Get-EventArgs $e.e "evap$($e.e)") }
+}
 # The pit stop (Round 1, lap 1: the wheels on the pit lane's attribute 7 start 0x060320E4's task, 0x06030780 draws the
 # crew): pit.inp, the autopilot hugging the left edge (run pitr1; alignment run pit2 replays it with no autopilot,
 # identical: run_trace.ps1 -Name pit2 -Frames 11800 -InputFile tools/oracle/inputs/pit.inp -Scene $sc5 -Counter

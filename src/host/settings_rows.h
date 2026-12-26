@@ -18,7 +18,8 @@ namespace spe::host {
 
 // The menu's groups, in the order shown. Version chooses between the HD and the CRT version (`display`): the rows of
 // the version not chosen are greyed (owner, 2026-12-04). Picture: the enhanced renderer's rows, used by both versions.
-enum class SettingsGroup : std::uint8_t { Version, Hd, Crt, Picture, Window };
+// Game: the player's extras (D0010), with both versions and at every resolution.
+enum class SettingsGroup : std::uint8_t { Version, Game, Hd, Crt, Picture, Window };
 
 // When a changed value takes effect: on the next picture, or when the game is started again.
 enum class SettingWhen : std::uint8_t { Now, Restart };

@@ -153,6 +153,28 @@ int main() {
     CHECK(spe::host::load_settings(ini, after, problems, error));
     CHECK_EQ(after.texture_filter, 2);
     CHECK_EQ(after.anisotropy, 16);
+    // QUIT TO WINDOWS (D0010), the last line: one press asks again, another key takes it back, two in a row quit.
+    SettingsMenu quit(ini, file, file, {}, true);
+    CHECK(quit.load_font(*iso));
+    quit.open(false);
+    quit.input({});
+    const auto key = [&](std::uint16_t button) {
+        MenuInput input;
+        input.pads[0] = button;
+        quit.input(input);
+        quit.input({});
+    };
+    key(1u << 12);  // Up from the first row: the last line
+    key(1u << 10);  // A
+    CHECK(quit.is_open() && !quit.take_quit());
+    key(1u << 12);  // Up: away
+    key(1u << 13);  // Down: back on it
+    key(1u << 10);
+    CHECK(quit.is_open() && !quit.take_quit());
+    key(1u << 10);
+    CHECK(!quit.is_open());
+    CHECK(quit.take_quit());
+    CHECK(!quit.take_quit());
     fs::remove(ini, ec);
     return spe::test::failures ? 1 : 0;
 }

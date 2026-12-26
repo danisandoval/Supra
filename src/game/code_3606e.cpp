@@ -1,3 +1,4 @@
+#include "game/extras.h"
 #include "game/functions.h"
 
 namespace spe::game {
@@ -218,7 +219,7 @@ void f_3606ecec()
 
 {
   G<uchar>(0x06074029) = 0;
-  if ((G<uchar>(0x06004e39) == 8) && (1 < G<char>(0x06004e17))) {
+  if ((G<uchar>(0x06004e39) == 8) && (1 < extras::unlock_saturn())) {
     G<uchar>(0x06074029) = 1;
   }
   G<uchar>(0x0607402a) = 0;
@@ -273,7 +274,7 @@ void f_3606ee1c()
   G<int>(0x06074018) = 0;
   G<int>(0x0607401c) = 0;
   G<int>(0x06074020) = 0;
-  G<int>(0x06073fd0) = (1 < G<char>(0x06004e17)) ? 1 : 0;
+  G<int>(0x06073fd0) = (1 < extras::unlock_saturn()) ? 1 : 0;
   if ((G<int>(0x06006958) == -1) && (G<int>(0x06073fd0) == 1)) {
     G<int>(0x06073fc4) = 1;
     G<int>(0x06073fc8) = 1;
@@ -342,12 +343,12 @@ void f_3606ef84()
   G<int>(0x06073fe0) = G<int>(0x06006248);
   G<char>(0x06074024) = 3;
   G<uchar>(0x0606e014) = 0;
-  if (1 <= G<char>(0x06004e17)) {
+  if (1 <= extras::unlock_saturn()) {
     G<uchar>(0x0606e014) = 1;
     G<char>(0x06074024) = G<char>(0x06074024) + 1;
   }
   G<uchar>(0x0606e013) = 0;
-  if (G<char>(0x06004e15) == 1) {
+  if (extras::unlock_saturn_course() == 1) {
     G<uchar>(0x0606e013) = 1;
     G<char>(0x06074024) = G<char>(0x06074024) + 1;
   }

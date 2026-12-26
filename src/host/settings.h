@@ -20,6 +20,15 @@ struct Settings {
     // converted constants; no in-between pictures) or 30 (every second field, as on the Saturn). Taken when a race
     // starts; forced to 30 with resolution = original.
     int tick = 60;
+    // The races' song (D0010): "game" (0, default: the game's own choice for the race) or one of the disc's songs, held
+    // as its entry in the game's sound table (kSongs in settings.cpp). Taken at once, also during a race.
+    int music = 0;
+    // The unlockable cars, courses and modes (D0010): "earned" (false, default: as the save has them) or "all" (true:
+    // open, the save's own unlocks untouched).
+    bool bonus = false;
+    // The dated event GLOBAL NET EVENT starts on the SATURN SIDE's menu (D0010): "off" (0, default), "christmas" (1),
+    // "valentine" (2) or "april" (3).
+    int event = 0;
     // The update check (D0008): true (default) asks GitHub for the latest release at a start played by hand and offers
     // a newer one once. File only.
     bool check_updates = true;
@@ -70,6 +79,10 @@ struct Settings {
     // crisp and half dark (Kamata's look, owner 2026-12-21), the host lays on whatever surface lies under each car, in the 3D pass; the game's shadow polygons left out) or
     // "game" (0: the game's own shadow polygons). No effect with the saturn renderer or resolution = original.
     int shadow = 1;
+    // The cars' and the course's level of detail (D0010): "best" (1, default: the most detailed models at every
+    // distance, D0008 point 11) or "game" (0: the simpler far models the game swaps in, as on the Saturn). No effect with
+    // the saturn renderer or resolution = original (the game's own there).
+    int detail = 1;
     // How the enhanced picture reaches the screen (D0005, worker AQ 2026-12-04; gfx::kDisplay*): "sharp" (0, default:
     // the box resample) or "crt" (1: scanlines, a phosphor mask and glow at the output's size, from the 1x or 2x
     // picture; a larger internal resolution is drawn at 2x). No effect with resolution = original.
@@ -179,6 +192,21 @@ std::string geometry_text(int geometry);
 // "game" -> 0, "hd" -> 1 (Settings::shadow); false when it is neither.
 bool parse_shadow(const std::string& text, int& shadow);
 std::string shadow_text(int shadow);
+
+// "game" -> 0, "best" -> 1 (Settings::detail); false when it is neither.
+bool parse_detail(const std::string& text, int& detail);
+std::string detail_text(int detail);
+
+// "game" -> 0, a song's name -> its entry (Settings::music); false when it is none of these.
+bool parse_music(const std::string& text, int& music);
+std::string music_text(int music);
+
+// "earned" -> false, "all" -> true (Settings::bonus); false when it is neither.
+bool parse_bonus(const std::string& text, bool& all);
+
+// "off", "christmas", "valentine", "april" -> 0..3 (Settings::event); false when it is none of these.
+bool parse_event(const std::string& text, int& event);
+std::string event_text(int event);
 
 // "sharp" -> 0, "crt" -> 1 (Settings::display); false when it is neither.
 bool parse_display(const std::string& text, int& display);

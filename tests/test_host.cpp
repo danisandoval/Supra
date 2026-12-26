@@ -87,6 +87,14 @@ void test_settings(const fs::path& dir) {
     CHECK(parse_draw_distance("game", r) && r == 0 && !parse_draw_distance("far", r));
     CHECK(parse_draw_distance("extended", r) && r == 2 && draw_distance_text(2) == "extended");
     CHECK(parse_draw_distance("full", r) && r == 1 && draw_distance_text(1) == "full");
+    // The extras (D0010): by default the game's own music, unlocks and events, and the best detail.
+    CHECK_EQ(s.music, 0);
+    CHECK(!s.bonus);
+    CHECK_EQ(s.event, 0);
+    CHECK_EQ(s.detail, 1);
+    CHECK(parse_music("conditioned-reflex", r) && r == 0x7f && music_text(0x7f) == "conditioned-reflex");
+    CHECK(!parse_music("rally", r));
+    CHECK(parse_event("april", r) && r == 3 && event_text(3) == "april");
     CHECK_EQ(s.depth, 0);  // auto (D0005, worker AF)
     CHECK(text.find("depth = auto") != std::string::npos);
     CHECK(parse_depth("fallback", r) && r == 2 && parse_depth("rov", r) && r == 1 && !parse_depth("zbuffer", r));

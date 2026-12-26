@@ -54,6 +54,8 @@ public:
     bool take_change(host::Settings& out);
     // The player chose RESTART (once): the file is written; the caller starts Supra again and ends this run.
     bool take_restart() { return std::exchange(restart_, false); }
+    // The player chose QUIT TO WINDOWS, confirmed (once): the file is written; the caller ends this run.
+    bool take_quit() { return std::exchange(quit_, false); }
     // The font loaded: the menu can open.
     bool available() const { return font_.loaded(); }
 
@@ -62,7 +64,7 @@ public:
 
 private:
     struct Line {
-        enum Kind { Header, Row, Restart, Exit } kind = Row;
+        enum Kind { Header, Row, Restart, Exit, Quit } kind = Row;
         int row = -1;  // settings_rows() index
         host::SettingsGroup group = host::SettingsGroup::Version;
     };
@@ -82,6 +84,7 @@ private:
     std::vector<int> selectable_;  // indices into lines_
     int cursor_ = 0;               // into selectable_
     bool open_ = false, first_start_ = false, changed_ = false, restart_ = false, font_failed_ = false;
+    bool quit_armed_ = false, quit_ = false;  // QUIT TO WINDOWS pressed once (any other press disarms it); confirmed
     std::array<std::uint16_t, 2> held_{};  // the pads' bits at the last tick
     int repeat_ = 0;                       // ticks a direction has been held
 };

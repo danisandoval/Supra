@@ -1,0 +1,16 @@
+# GLOBAL NET EVENT 2, the Valentine one, with 0x06006BF9 poked to 1 at the first-run screens' ARE YOU SURE (what the
+# button code on OPTIONS sets; gates.ps1 pokes both sides) and Y held on the menu's confirm. The first-run answers
+# and the title as to_race.inp, then:
+1300-1305 P1_A                # CORRECT? YES
+1700-1705 P1_Start            # longitude: the default
+2200-2205 P1_Start            # nationality: USA
+2500-2505 P1_A                # ARE YOU SURE? YES
+3100-3105 P1_Start            # title: PRESS START
+3400-3401 P1_Up               # main menu: GLOBAL NET EVENT, the last item
+3490-3510 P1_Y                # which event
+3500-3505 P1_Start
+4000-4005 P1_Start            # SELECT CAR: the first
+4150-4155 P1_Start            # AT
+5400-9000 P1_B                # the gas, weaving over the cones
+5500-9000/120x10 P1_Left
+5560-9000/120x10 P1_Right

@@ -1,5 +1,6 @@
 // Ported from the decompiled tagged overlay 0STC/SRCSCARU.BIN (tag 1): functions at 0x16070000-0x16070FFF, in address
 // order (SH-2 addresses 0x06070000-0x06070FFF).
+#include "game/extras.h"
 #include "game/functions.h"
 #include "game/rate.h"
 
@@ -267,7 +268,7 @@ void f_16070680()
   G<undefined1>(0x06077897) = 0;
   G<undefined1>(0x06077898) = 0;
   G<undefined1>(0x06077899) = 0;
-  if (G<char>(0x06004e14) == 1) {
+  if (extras::unlock_arcade_course() == 1) {
     G<undefined1>(0x0607789a) = 4;
   }
   else {

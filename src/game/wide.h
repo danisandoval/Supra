@@ -64,8 +64,10 @@ void car_part_put(int index, std::uint32_t model, CarPart part);
 void model_list_reset();
 void model_begin(int index, std::uint32_t entry);
 void model_end();
-// SUPRA_LOD=game (a developer's switch, for comparisons): the game's own detail, the far table for the added blocks.
+// Whether the cars and blocks are drawn at their best detail (the default), or at the game's own, with the far table for
+// the added blocks: `[video] detail = game` (D0010, live), or SUPRA_LOD=game (a developer's switch, for comparisons).
 bool best_detail();
+void set_best_detail(bool on);
 
 // A polygon for the modern renderer.
 struct Polygon {
